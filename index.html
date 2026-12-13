@@ -364,12 +364,13 @@
       gap: 12px 20px;
       margin-top: 34px;
       padding: 20px 18px;
-      background: var(--navy);
-      border-top: 5px solid var(--red);
-      border-bottom: 5px solid var(--red);
+      background: #102a4c;
+      border-top: 5px solid #b31f35;
+      border-bottom: 5px solid #b31f35;
+      border-radius: 12px;
     }
     .page-menu a {
-      color: var(--paper);
+      color: #ffffff;
       font-size: 18px;
       font-weight: 800;
       letter-spacing: .03em;
@@ -381,7 +382,7 @@
       outline: 2px solid var(--paper);
       outline-offset: 3px;
     }
-    .page-menu-sep { color: var(--red); font-size: 18px; font-weight: 800; }
+    .page-menu-sep { color: #d6455a; font-size: 18px; font-weight: 800; }
     .simple-section {
       padding: clamp(46px, 7vw, 82px) 0;
       border-bottom: 1px solid var(--line);
@@ -2369,11 +2370,18 @@
          at the start of a wrapped line. */
       .page-menu {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px 10px;
-        padding: 20px 12px;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 14px 10px;
+        padding: 18px 12px;
+        align-items: center;
       }
-      .page-menu a { text-align: center; }
+      .page-menu a {
+        text-align: center;
+        font-size: 17px;
+        letter-spacing: .01em;
+        white-space: nowrap;
+        padding: 4px 2px;
+      }
       .page-menu-sep { display: none; }
       .featured-headline, .featured-summary { overflow-wrap: break-word; }
     }
