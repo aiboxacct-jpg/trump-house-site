@@ -797,6 +797,14 @@
       outline-offset: 3px;
     }
     .simple-section .donation-note { margin-top: 16px; }
+    .donation-btn-paypal { background: #003087; }
+    .donation-btn-paypal:hover,
+    .donation-btn-paypal:focus-visible {
+      background: color-mix(in srgb, #003087 82%, #000);
+    }
+    .donation-btn-paypal:focus-visible {
+      outline-color: color-mix(in srgb, #003087 45%, transparent);
+    }
     .featured-story {
       margin: 18px 0 4px;
       background: var(--card);
@@ -2546,6 +2554,10 @@
           <a class="donation-btn" href="https://buy.stripe.com/5kQaEX7NJ4j6agB0fsew803" target="_blank" rel="noopener">Donate $50</a>
         </div>
         <p class="donation-note">Secure checkout by Stripe — debit and credit cards accepted.</p>
+        <div class="donation-amounts">
+          <a class="donation-btn donation-btn-paypal" href="https://www.paypal.com/ncp/payment/W8YE3VC8VHQ9L" target="_blank" rel="noopener">Donate with PayPal</a>
+        </div>
+        <p class="donation-note">Prefer PayPal? Donate any amount — you enter it on the PayPal page. Venmo is accepted there too.</p>
       </div>
     </section>
 
