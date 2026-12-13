@@ -7769,11 +7769,18 @@
       const dateParts = story.date.split(" · Updated ");
       date.textContent = dateParts[0];
       if (dateParts[1]) {
-        const updatedBadge = document.createElement("span");
-        updatedBadge.className = "updated-badge";
-        updatedBadge.textContent = "Updated " + dateParts[1];
-        updatedBadge.setAttribute("aria-label", "Article updated " + dateParts[1]);
-        date.appendChild(updatedBadge);
+        // Badge rule (Matt 2026-12-12): the blinking UPDATED badge shows only when
+        // the update landed within 7 days of the original posting.
+        const publishedTime = Date.parse(dateParts[0].replace("Published ", ""));
+        const updatedTime = Date.parse(dateParts[1]);
+        const withinSevenDays = !isNaN(publishedTime) && !isNaN(updatedTime) && (updatedTime - publishedTime) <= 7 * 24 * 60 * 60 * 1000;
+        if (withinSevenDays) {
+          const updatedBadge = document.createElement("span");
+          updatedBadge.className = "updated-badge";
+          updatedBadge.textContent = "Updated " + dateParts[1];
+          updatedBadge.setAttribute("aria-label", "Article updated " + dateParts[1]);
+          date.appendChild(updatedBadge);
+        }
       }
       renderStory(fragment.querySelector(".story-summary-rich"), story);
 
