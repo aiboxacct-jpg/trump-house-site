@@ -749,6 +749,26 @@
       line-height: 1.5;
       text-underline-offset: 3px;
     }
+    .section-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+    }
+    .section-chevron {
+      color: var(--red);
+      font-size: 20px;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+    .section-toggle[aria-expanded="true"] .section-chevron { transform: rotate(180deg); }
+    #story-list[hidden] { display: none; }
     .featured-story {
       margin: 18px 0 4px;
       background: var(--card);
@@ -2398,7 +2418,7 @@
 
     <section class="story-queue" aria-labelledby="queue-title">
       <div class="section-heading">
-        <h2 id="queue-title">Latest Briefs - Deep Dives</h2>
+        <h2 id="queue-title"><button class="section-toggle" id="briefs-toggle" type="button" aria-expanded="true" aria-controls="story-list"><span>Latest Briefs - Deep Dives</span><span class="section-chevron" aria-hidden="true">\u25BE</span></button></h2>
         <p>Open a headline for the full story, verified facts, chronology, and direct source links. Charges and disputed claims are labeled apart from established facts.</p>
       </div>
       <div class="story-list" id="story-list"></div>
@@ -2469,8 +2489,9 @@
 
     <section class="media" id="clips" aria-labelledby="media-title">
       <div class="section-heading">
-        <h2 id="media-title">Trump House Clips</h2>
+        <h2 id="media-title"><button class="section-toggle" id="clips-toggle" type="button" aria-expanded="true" aria-controls="clips-body"><span>Trump House Clips</span><span class="section-chevron" aria-hidden="true">\u25BE</span></button></h2>
       </div>
+      <div class="clips-body" id="clips-body">
       <figure class="video-card">
         <button class="video-toggle" id="video-toggle" type="button" aria-expanded="false" aria-controls="video-body"><span>Clubhouse Intro</span><span class="video-chevron" aria-hidden="true">▾</span></button>
         <div class="video-body" id="video-body" hidden>
@@ -2480,6 +2501,7 @@
         </div>
       </figure>
       <div class="media-list" id="media-list"></div>
+      </div>
     </section>
 
     <section class="simple-section" id="donations" aria-labelledby="donations-title">
@@ -4121,6 +4143,25 @@
       featuredSummary.textContent = top.summary;
       featuredSource.textContent = "\u2014 " + top.source;
       featuredSection.hidden = false;
+    }
+
+    const briefsToggle = document.getElementById("briefs-toggle");
+    const storyListEl = document.getElementById("story-list");
+    if (briefsToggle && storyListEl) {
+      briefsToggle.addEventListener("click", function () {
+        const expanded = briefsToggle.getAttribute("aria-expanded") === "true";
+        briefsToggle.setAttribute("aria-expanded", String(!expanded));
+        storyListEl.hidden = expanded;
+      });
+    }
+    const clipsToggle = document.getElementById("clips-toggle");
+    const clipsBody = document.getElementById("clips-body");
+    if (clipsToggle && clipsBody) {
+      clipsToggle.addEventListener("click", function () {
+        const expanded = clipsToggle.getAttribute("aria-expanded") === "true";
+        clipsToggle.setAttribute("aria-expanded", String(!expanded));
+        clipsBody.hidden = expanded;
+      });
     }
 
     const latestNewsSection = document.getElementById("latest-news");
@@ -7967,18 +8008,6 @@
       storyList.appendChild(fragment);
     });
 
-    // First brief open by default (Matt 2026-12-12); a story deep link overrides via routing.
-    if (storyPackages.length > 0) {
-      let initialRoute = window.location.hash.slice(1);
-      try { initialRoute = decodeURIComponent(initialRoute); } catch (error) { initialRoute = ""; }
-      const routed = storyPackages.some(function (story) { return story.id === initialRoute; });
-      if (!routed) {
-        const firstArticle = document.getElementById(storyPackages[0].id);
-        if (firstArticle) {
-          setStoryOpen(firstArticle, firstArticle.querySelector(".story-trigger"), true);
-        }
-      }
-    }
 
     const homeViewSections = Array.from(document.querySelectorAll(".page > .mast, .page > .featured-story, .page > .video-card, .page > .story-queue, .page > .media, .page > .learning, .page > .features, .page > .closing"));
 
