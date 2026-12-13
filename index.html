@@ -772,6 +772,8 @@
     .section-toggle[aria-expanded="true"] .section-chevron { transform: rotate(180deg); }
     #story-list[hidden] { display: none; }
     #donations-body[hidden] { display: none; }
+    #opinion-body[hidden] { display: none; }
+    #learning-body[hidden] { display: none; }
     .donation-amounts {
       display: flex;
       flex-wrap: wrap;
@@ -2565,20 +2567,24 @@
 
     <section class="simple-section" id="opinion" aria-labelledby="opinion-title">
       <div class="section-heading">
-        <h2 id="opinion-title">Opinion</h2>
+        <h2 id="opinion-title"><button class="section-toggle" id="opinion-toggle" type="button" aria-expanded="true" aria-controls="opinion-body"><span>Opinion</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
       </div>
-      <p>Coming soon.</p>
+      <div id="opinion-body">
+        <p>Coming soon.</p>
+      </div>
     </section>
 
     <section class="learning" id="learning" aria-labelledby="learning-title">
       <div class="section-heading">
-        <h2 id="learning-title">Learning</h2>
+        <h2 id="learning-title"><button class="section-toggle" id="learning-toggle" type="button" aria-expanded="true" aria-controls="learning-body"><span>Learning</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
       </div>
+      <div id="learning-body">
       <article class="learning-card">
         <h3>WallBuilders</h3>
         <p>David Barton's organization presenting America's forgotten history and heroes, with an emphasis on the moral, religious, and constitutional foundation on which America was built.</p>
         <a class="learning-link" href="https://wallbuilders.com" target="_blank" rel="noopener">Visit WallBuilders</a>
       </article>
+      </div>
     </section>
 
     <section class="features" aria-labelledby="expect-title">
@@ -4222,6 +4228,24 @@
         const expanded = donationsToggle.getAttribute("aria-expanded") === "true";
         donationsToggle.setAttribute("aria-expanded", String(!expanded));
         donationsBody.hidden = expanded;
+      });
+    }
+    const opinionToggle = document.getElementById("opinion-toggle");
+    const opinionBody = document.getElementById("opinion-body");
+    if (opinionToggle && opinionBody) {
+      opinionToggle.addEventListener("click", function () {
+        const expanded = opinionToggle.getAttribute("aria-expanded") === "true";
+        opinionToggle.setAttribute("aria-expanded", String(!expanded));
+        opinionBody.hidden = expanded;
+      });
+    }
+    const learningToggle = document.getElementById("learning-toggle");
+    const learningBody = document.getElementById("learning-body");
+    if (learningToggle && learningBody) {
+      learningToggle.addEventListener("click", function () {
+        const expanded = learningToggle.getAttribute("aria-expanded") === "true";
+        learningToggle.setAttribute("aria-expanded", String(!expanded));
+        learningBody.hidden = expanded;
       });
     }
 
