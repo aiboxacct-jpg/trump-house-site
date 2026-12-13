@@ -7823,7 +7823,30 @@
       storyList.appendChild(emptyState);
     }
 
-    storyPackages.forEach(function (story) {
+    // Brief ordering rule (Matt 2026-12-12): a brief carrying the blinking UPDATED
+    // badge (update within 7 days of the original posting) raises to the TOP of the
+    // briefs list; badged briefs order among themselves by most recent update first;
+    // all other briefs keep their standard order. Tied to the badge state, so a brief
+    // promotes automatically when it earns the badge and drops back when it lapses.
+    function storyBadgeUpdateTime(story) {
+      const parts = story.date.split(" · Updated ");
+      if (!parts[1]) return null;
+      const publishedTime = Date.parse(parts[0].replace("Published ", ""));
+      const updatedTime = Date.parse(parts[1]);
+      if (isNaN(publishedTime) || isNaN(updatedTime)) return null;
+      return (updatedTime - publishedTime) <= 7 * 24 * 60 * 60 * 1000 ? updatedTime : null;
+    }
+    const orderedStories = storyPackages
+      .map(function (story, index) { return { story: story, index: index, badgeTime: storyBadgeUpdateTime(story) }; })
+      .sort(function (a, b) {
+        if (a.badgeTime !== null && b.badgeTime !== null) return b.badgeTime - a.badgeTime || a.index - b.index;
+        if (a.badgeTime !== null) return -1;
+        if (b.badgeTime !== null) return 1;
+        return a.index - b.index;
+      })
+      .map(function (entry) { return entry.story; });
+
+    orderedStories.forEach(function (story) {
       const fragment = storyTemplate.content.cloneNode(true);
       const article = fragment.querySelector(".story-package");
       const trigger = fragment.querySelector(".story-trigger");
@@ -7855,10 +7878,7 @@
       if (dateParts[1]) {
         // Badge rule (Matt 2026-12-12): the blinking UPDATED badge shows only when
         // the update landed within 7 days of the original posting.
-        const publishedTime = Date.parse(dateParts[0].replace("Published ", ""));
-        const updatedTime = Date.parse(dateParts[1]);
-        const withinSevenDays = !isNaN(publishedTime) && !isNaN(updatedTime) && (updatedTime - publishedTime) <= 7 * 24 * 60 * 60 * 1000;
-        if (withinSevenDays) {
+        if (storyBadgeUpdateTime(story) !== null) {
           const updatedBadge = document.createElement("span");
           updatedBadge.className = "updated-badge";
           updatedBadge.textContent = "Updated " + dateParts[1];
