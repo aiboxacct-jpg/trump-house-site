@@ -624,6 +624,15 @@
       padding-bottom: 2px;
       border-bottom: 0;
     }
+    .top-stories-home { margin-top: 44px; }
+    #top-stories-home-list .top-story-card {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    #top-stories-home-list .top-story-card:last-child {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
     .top-story-main {
       display: flex;
       gap: 12px;
@@ -2487,12 +2496,21 @@
       <a href="#learning">Learning</a>
     </nav>
 
+    <section class="top-stories-home" id="top-stories-home" aria-labelledby="top-stories-home-title">
+      <div class="section-heading">
+        <h2 id="top-stories-home-title">Top Stories</h2>
+        <p>The ten newest headlines from the feed, updated every morning. The full archive holds the rest.</p>
+      </div>
+      <ul class="latest-news-list" id="top-stories-home-list"></ul>
+      <a class="latest-news-more" href="#latest-news-archive">See all Top Stories →</a>
+    </section>
+
     <section class="story-queue" aria-labelledby="queue-title">
       <div class="section-heading">
-        <h2 id="queue-title"><button class="section-toggle" id="briefs-toggle" type="button" aria-expanded="true" aria-controls="story-list"><span>Latest Briefs - Deep Dives</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
+        <h2 id="queue-title"><button class="section-toggle" id="briefs-toggle" type="button" aria-expanded="false" aria-controls="story-list"><span>Latest Briefs - Deep Dives</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
         <p>Open a headline for the full story, verified facts, chronology, and direct source links. Charges and disputed claims are labeled apart from established facts.</p>
       </div>
-      <div class="story-list" id="story-list"></div>
+      <div class="story-list" id="story-list" hidden></div>
     </section>
 
     <template id="story-template">
@@ -4451,6 +4469,13 @@
     latestNews.slice(3).forEach(function (newsItem) {
       latestNewsArchiveList.appendChild(createTopStoryItem(newsItem));
     });
+
+    const topStoriesHomeList = document.getElementById("top-stories-home-list");
+    if (topStoriesHomeList) {
+      latestNews.slice(0, 10).forEach(function (newsItem) {
+        topStoriesHomeList.appendChild(createTopStoryItem(newsItem));
+      });
+    }
 
     latestNewsSection.hidden = latestNews.length === 0;
     latestNewsArchiveEmpty.hidden = latestNews.length > 3;
@@ -8238,7 +8263,7 @@
     });
 
 
-    const homeViewSections = Array.from(document.querySelectorAll(".page > .mast, .page > .featured-story, .page > .video-card, .page > .story-queue, .page > .media, .page > .learning, .page > .features, .page > .closing"));
+    const homeViewSections = Array.from(document.querySelectorAll(".page > .mast, .page > .featured-story, .page > .video-card, .page > .story-queue, .page > .top-stories-home, .page > .media, .page > .learning, .page > .features, .page > .closing"));
 
     function routeFromFragment(scrollIntoView) {
       let routeId = window.location.hash.slice(1);
@@ -8273,6 +8298,12 @@
       if (!storyPackages.some(function (story) { return story.id === routeId; })) return;
       const article = document.getElementById(routeId);
       if (!article) return;
+      const storyListRoute = document.getElementById("story-list");
+      if (storyListRoute && storyListRoute.hidden) {
+        storyListRoute.hidden = false;
+        const briefsToggleRoute = document.getElementById("briefs-toggle");
+        if (briefsToggleRoute) briefsToggleRoute.setAttribute("aria-expanded", "true");
+      }
       const trigger = article.querySelector(".story-trigger");
       setStoryOpen(article, trigger, true);
       if (scrollIntoView) {
