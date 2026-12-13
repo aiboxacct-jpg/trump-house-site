@@ -749,6 +749,75 @@
       line-height: 1.5;
       text-underline-offset: 3px;
     }
+    .featured-story {
+      margin: 18px 0 4px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--red);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 9px 30px rgba(16, 42, 76, .08);
+    }
+    .featured-story[hidden] { display: none; }
+    .featured-main {
+      display: flex;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .featured-media { flex: 0 0 46%; min-width: 0; display: block; }
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .featured-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--blue), var(--red-deep));
+      color: #ffffff;
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .featured-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+    .featured-kicker {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .featured-headline {
+      color: var(--blue);
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .featured-main:hover .featured-headline,
+    .featured-main:focus-visible .featured-headline { color: var(--red-deep); }
+    .featured-summary { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .featured-source { color: var(--muted); font-size: 12px; font-weight: 700; }
+    @media (max-width: 640px) {
+      .featured-main { flex-direction: column; }
+      .featured-media { flex: none; }
+      .featured-media img, .featured-placeholder { min-height: 180px; }
+      .featured-headline { font-size: 22px; }
+      .featured-text { padding: 16px; }
+    }
     .latest-news-more {
       display: inline-block;
       margin-top: 12px;
@@ -2243,6 +2312,18 @@
           </div>
         </section>
       </div>
+    </section>
+
+    <section class="featured-story" id="featured-story" aria-label="Featured top story" hidden>
+      <a class="featured-main" id="featured-main" target="_blank" rel="noopener noreferrer">
+        <span class="featured-media" id="featured-media"></span>
+        <span class="featured-text">
+          <span class="featured-kicker">Top Story</span>
+          <span class="featured-headline" id="featured-headline"></span>
+          <span class="featured-summary" id="featured-summary"></span>
+          <span class="featured-source" id="featured-source"></span>
+        </span>
+      </a>
     </section>
 
     <!-- ELECTION SECTION OFF per Matt 2026-11-11. To restore: remove this comment wrapper and the two JS guards (midtermsList / raceTilesEl).
@@ -3885,6 +3966,9 @@
     ];
 
     const latestNewsImages = {
+  "https://www.usatoday.com/story/news/politics/2026/12/11/congress-avert-shutdown-governmetn-funding/93191093007/": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/12/11/USAT/93191516007-capitol-dome.jpg?crop=7065,3974,x0,y369&width=3200&height=1800&format=pjpg&auto=webp",
+  "https://www.usatoday.com/story/news/world/2026/12/11/putin-agrees-to-ukraine-ceasefire-over-holidays-trump-says/93191876007/": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/12/09/USAT/93167510007-20261126-t-162433-z-1015617438-rc-2-tqoanqq-5-v-rtrmadp-3-ukrainecrisistrump.JPG?crop=4306,2422,x0,y0&width=3200&height=1800&format=pjpg&auto=webp",
+  "https://www.usatoday.com/story/news/politics/2026/12/11/appeals-court-protects-senator-mark-kelly-free-speech/93190232007/": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/02/12/USAT/88646123007-20260112-t-232654-z-1455099911-rc-2-zzia-9-bys-4-rtrmadp-3-usatrumppentagonkelly.JPG?crop=5712,3213,x0,y0&width=3200&height=1800&format=pjpg&auto=webp",
           "https://balleralert.com/nolan-wells-parents-washington-federal-investigation/": "https://balleralert.com/wp-content/uploads/2026/09/Nolan-Wells.png",
           "https://www.ffxnow.com/2026/12/01/trump-says-he-wants-to-clean-up-fairfax-county-evoking-d-c-takeover/": "https://www.ffxnow.com/files/2026/12/Screenshot-2026-12-01-141333.jpg",
           "https://wnflsports.com/2026/11/14/trump-tells-advisers-he-may-hold-off-on-iran-attacks-barring-new-provocations-sources-say/": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-11/14/2026-11-14T110324Z_1_LYNXNPEMAD0B9_RTROPTP_3_IRAN-CRISIS.JPG",
@@ -3970,6 +4054,41 @@
       "https://wtbx.com/2026/12/12/us-prosecutors-seek-life-sentence-for-mangione-over-health-insurance-executive-killing/": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/12/2026-12-12T062519Z_1_LYNXMPEMBB04W_RTROPTP_3_UNITEDHEALTH-CEO-MANGIONE.JPG",
       "https://wtbx.com/2026/12/12/trump-to-host-xi-for-dinner-at-end-of-g20-summit/": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/12/2026-12-12T150406Z_1_LYNXMPEMBB0CD_RTROPTP_3_APEC-SUMMIT.JPG"
     };
+
+    const featuredSection = document.getElementById("featured-story");
+    const featuredMain = document.getElementById("featured-main");
+    const featuredMedia = document.getElementById("featured-media");
+    const featuredHeadline = document.getElementById("featured-headline");
+    const featuredSummary = document.getElementById("featured-summary");
+    const featuredSource = document.getElementById("featured-source");
+    if (latestNews.length > 0) {
+      const top = latestNews[0];
+      featuredMain.href = top.url;
+      featuredMain.title = top.headline;
+      const showFeaturedTile = function () {
+        featuredMedia.textContent = "";
+        const tile = document.createElement("span");
+        tile.className = "featured-placeholder";
+        tile.setAttribute("aria-hidden", "true");
+        tile.textContent = (top.source || "T").trim().charAt(0).toUpperCase() || "T";
+        featuredMedia.appendChild(tile);
+      };
+      const topImg = latestNewsImages[top.url];
+      if (topImg) {
+        const img = document.createElement("img");
+        img.src = topImg;
+        img.alt = "";
+        img.decoding = "async";
+        img.addEventListener("error", showFeaturedTile);
+        featuredMedia.appendChild(img);
+      } else {
+        showFeaturedTile();
+      }
+      featuredHeadline.textContent = top.headline;
+      featuredSummary.textContent = top.summary;
+      featuredSource.textContent = "\u2014 " + top.source;
+      featuredSection.hidden = false;
+    }
 
     const latestNewsSection = document.getElementById("latest-news");
     const latestNewsList = document.getElementById("latest-news-list");
@@ -7759,7 +7878,7 @@
       storyList.appendChild(fragment);
     });
 
-    const homeViewSections = Array.from(document.querySelectorAll(".page > .mast, .page > .video-card, .page > .story-queue, .page > .media, .page > .learning, .page > .features, .page > .closing"));
+    const homeViewSections = Array.from(document.querySelectorAll(".page > .mast, .page > .featured-story, .page > .video-card, .page > .story-queue, .page > .media, .page > .learning, .page > .features, .page > .closing"));
 
     function routeFromFragment(scrollIntoView) {
       let routeId = window.location.hash.slice(1);
