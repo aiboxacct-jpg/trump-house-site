@@ -769,6 +769,34 @@
     }
     .section-toggle[aria-expanded="true"] .section-chevron { transform: rotate(180deg); }
     #story-list[hidden] { display: none; }
+    #donations-body[hidden] { display: none; }
+    .donation-amounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .donation-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 24px;
+      color: #ffffff;
+      background: var(--red);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+    .donation-btn:hover,
+    .donation-btn:focus-visible {
+      background: color-mix(in srgb, var(--red) 82%, #000);
+    }
+    .donation-btn:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--red) 45%, transparent);
+      outline-offset: 3px;
+    }
+    .simple-section .donation-note { margin-top: 16px; }
     .featured-story {
       margin: 18px 0 4px;
       background: var(--card);
@@ -2507,9 +2535,18 @@
 
     <section class="simple-section" id="donations" aria-labelledby="donations-title">
       <div class="section-heading">
-        <h2 id="donations-title">Donations</h2>
+        <h2 id="donations-title"><button class="section-toggle" id="donations-toggle" type="button" aria-expanded="true" aria-controls="donations-body"><span>Donations</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
       </div>
-      <p>Coming soon.</p>
+      <div id="donations-body">
+        <p>Trump House is listener-supported. If the room, the briefs, and the clips are worth something to you, chip in below — donations go toward keeping Trump House running.</p>
+        <div class="donation-amounts">
+          <a class="donation-btn" href="https://buy.stripe.com/cNi5kDfgb3f2fAV2nAew802" target="_blank" rel="noopener">Donate $5</a>
+          <a class="donation-btn" href="https://buy.stripe.com/dRmfZh9VRcPC3Sd9Q2ew804" target="_blank" rel="noopener">Donate $10</a>
+          <a class="donation-btn" href="https://buy.stripe.com/3cIbJ14Bx5na74p0fsew805" target="_blank" rel="noopener">Donate $25</a>
+          <a class="donation-btn" href="https://buy.stripe.com/5kQaEX7NJ4j6agB0fsew803" target="_blank" rel="noopener">Donate $50</a>
+        </div>
+        <p class="donation-note">Secure checkout by Stripe — debit and credit cards accepted.</p>
+      </div>
     </section>
 
     <section class="simple-section" id="opinion" aria-labelledby="opinion-title">
@@ -4162,6 +4199,15 @@
         const expanded = clipsToggle.getAttribute("aria-expanded") === "true";
         clipsToggle.setAttribute("aria-expanded", String(!expanded));
         clipsBody.hidden = expanded;
+      });
+    }
+    const donationsToggle = document.getElementById("donations-toggle");
+    const donationsBody = document.getElementById("donations-body");
+    if (donationsToggle && donationsBody) {
+      donationsToggle.addEventListener("click", function () {
+        const expanded = donationsToggle.getAttribute("aria-expanded") === "true";
+        donationsToggle.setAttribute("aria-expanded", String(!expanded));
+        donationsBody.hidden = expanded;
       });
     }
 
