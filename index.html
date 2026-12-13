@@ -1898,6 +1898,39 @@
       font-weight: 600;
       line-height: 1.5;
     }
+    .media-toggle {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+    }
+    .media-title {
+      display: block;
+      color: var(--navy);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.28;
+      letter-spacing: -.025em;
+    }
+    .media-chevron {
+      color: var(--red);
+      font-size: 15px;
+      line-height: 1;
+      margin-top: 10px;
+      flex: 0 0 auto;
+      transition: transform .2s ease;
+    }
+    .media-card[data-open="true"] .media-chevron { transform: rotate(180deg); }
+    .media-card[data-open="false"] .media-body { display: none; }
+    .media-body { min-width: 0; }
     .media-player {
       min-width: 0;
       width: 100%;
@@ -4445,23 +4478,50 @@
       mediaItems
         .slice()
         .sort(function (a, b) { return new Date(b.date).getTime() - new Date(a.date).getTime(); })
-        .forEach(function (item) {
+        .forEach(function (item, index) {
           const card = document.createElement("article");
-          const title = document.createElement("h3");
-          const date = document.createElement("time");
+          const isOpen = index === 0;
           card.className = "media-card";
           card.id = "media-" + item.id;
+          card.setAttribute("data-open", String(isOpen));
+
+          const toggle = document.createElement("button");
+          toggle.className = "media-toggle";
+          toggle.type = "button";
+          toggle.setAttribute("aria-expanded", String(isOpen));
+          const bodyId = "media-body-" + item.id;
+          toggle.setAttribute("aria-controls", bodyId);
+          const headText = document.createElement("span");
+          const title = document.createElement("span");
+          title.className = "media-title";
           title.textContent = item.title;
+          const date = document.createElement("time");
           date.className = "media-date";
           date.dateTime = item.date;
           date.textContent = formatMediaDate(item.date);
-          card.append(title, date, createMediaPlayer(item));
+          headText.append(title, date);
+          const chevron = document.createElement("span");
+          chevron.className = "media-chevron";
+          chevron.setAttribute("aria-hidden", "true");
+          chevron.textContent = "\u25BE";
+          toggle.append(headText, chevron);
+          toggle.addEventListener("click", function () {
+            const open = card.getAttribute("data-open") === "true";
+            card.setAttribute("data-open", String(!open));
+            toggle.setAttribute("aria-expanded", String(!open));
+          });
+          card.appendChild(toggle);
+
+          const body = document.createElement("div");
+          body.className = "media-body";
+          body.id = bodyId;
+          body.appendChild(createMediaPlayer(item));
 
           if (item.description) {
             const description = document.createElement("p");
             description.className = "media-description";
             description.textContent = item.description;
-            card.appendChild(description);
+            body.appendChild(description);
           }
 
           if (item.sourceUrl || item.sourceLabel || item.kind === "instagram") {
@@ -4471,7 +4531,7 @@
             source.target = "_blank";
             source.rel = "noopener noreferrer";
             source.textContent = (item.sourceLabel || (item.kind === "instagram" ? "View on Instagram" : "View source")) + " ↗";
-            card.appendChild(source);
+            body.appendChild(source);
           }
 
           const xShare = document.createElement("a");
@@ -4481,8 +4541,9 @@
           xShare.href = "https://x.com/intent/post?text=" + encodeURIComponent(item.title) + "&url=" + encodeURIComponent("https://trump.house/#clips");
           xShare.setAttribute("aria-label", "Share on X: " + item.title);
           xShare.textContent = "𝕏 Share on X";
-          card.appendChild(xShare);
+          body.appendChild(xShare);
 
+          card.appendChild(body);
           mediaList.appendChild(card);
         });
 
@@ -7884,6 +7945,19 @@
 
       storyList.appendChild(fragment);
     });
+
+    // First brief open by default (Matt 2026-12-12); a story deep link overrides via routing.
+    if (storyPackages.length > 0) {
+      let initialRoute = window.location.hash.slice(1);
+      try { initialRoute = decodeURIComponent(initialRoute); } catch (error) { initialRoute = ""; }
+      const routed = storyPackages.some(function (story) { return story.id === initialRoute; });
+      if (!routed) {
+        const firstArticle = document.getElementById(storyPackages[0].id);
+        if (firstArticle) {
+          setStoryOpen(firstArticle, firstArticle.querySelector(".story-trigger"), true);
+        }
+      }
+    }
 
     const homeViewSections = Array.from(document.querySelectorAll(".page > .mast, .page > .featured-story, .page > .video-card, .page > .story-queue, .page > .media, .page > .learning, .page > .features, .page > .closing"));
 
