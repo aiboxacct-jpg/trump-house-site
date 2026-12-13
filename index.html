@@ -753,7 +753,7 @@
     }
     .section-toggle {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       padding: 0;
       background: none;
@@ -767,6 +767,7 @@
       color: var(--red);
       font-size: 20px;
       line-height: 1;
+      margin-top: 12px;
       transition: transform .2s ease;
     }
     .section-toggle[aria-expanded="true"] .section-chevron { transform: rotate(180deg); }
@@ -2354,6 +2355,27 @@
       .theme-toggle { transition: none; }
       *, *::before, *::after { scroll-behavior: auto !important; }
       .live-badge, .updated-badge, .latest-news, .latest-news-kicker::before, .live-updates, .live-pill, .race-tiles-frame { animation: none; }
+    }
+    /* Mobile fixes (Matt 2026-12-13, from his phone screenshot): phone-width pass. */
+    @media (max-width: 760px) {
+      /* The theme toggle scrolls away with the masthead instead of floating
+         over card text while scrolling. */
+      .theme-toggle { position: absolute; }
+      .section-chevron { margin-top: 7px; }
+      img, video, iframe { max-width: 100%; }
+    }
+    @media (max-width: 640px) {
+      /* Menu bar: balanced 2x2 grid; separators hidden so none can dangle
+         at the start of a wrapped line. */
+      .page-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 10px;
+        padding: 20px 12px;
+      }
+      .page-menu a { text-align: center; }
+      .page-menu-sep { display: none; }
+      .featured-headline, .featured-summary { overflow-wrap: break-word; }
     }
   </style>
   <script>
