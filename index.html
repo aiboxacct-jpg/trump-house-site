@@ -1951,6 +1951,7 @@
     .media-card[data-open="true"] .media-chevron { transform: rotate(180deg); }
     .media-card[data-open="false"] .media-body { display: none; }
     .media-body { min-width: 0; }
+    .media-card { scroll-margin-top: 20px; }
     .media-player {
       min-width: 0;
       width: 100%;
@@ -4600,7 +4601,7 @@
           xShare.className = "media-share-x";
           xShare.target = "_blank";
           xShare.rel = "noopener";
-          xShare.href = "https://x.com/intent/post?text=" + encodeURIComponent(item.title) + "&url=" + encodeURIComponent("https://trump.house/#clips");
+          xShare.href = "https://x.com/intent/post?text=" + encodeURIComponent(item.title) + "&url=" + encodeURIComponent("https://trump.house/#media-" + item.id);
           xShare.setAttribute("aria-label", "Share on X: " + item.title);
           xShare.textContent = "𝕏 Share on X";
           body.appendChild(xShare);
@@ -4613,6 +4614,23 @@
     }
 
     renderMediaItems();
+
+    // Per-clip deep links (Matt 2026-12-12): trump.house/#media-<id> opens that
+    // clip's fold-down and scrolls it into view, so a shared link lands on the audio.
+    function routeToClip() {
+      const hash = window.location.hash.slice(1);
+      if (!hash.startsWith("media-")) return;
+      const card = document.getElementById(hash);
+      if (!card || !card.classList.contains("media-card")) return;
+      card.setAttribute("data-open", "true");
+      const toggle = card.querySelector(".media-toggle");
+      if (toggle) toggle.setAttribute("aria-expanded", "true");
+      requestAnimationFrame(function () {
+        card.scrollIntoView({ block: "start" });
+      });
+    }
+    routeToClip();
+    window.addEventListener("hashchange", routeToClip);
 
     // Public story packages: facts and chronology only, with direct source links.
     const storyPackages = [
