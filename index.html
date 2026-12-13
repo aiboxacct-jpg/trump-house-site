@@ -8111,7 +8111,7 @@
           featured.appendChild(sources);
           groups.before(featured);
         }
-        if (story.updatesPlaceholder) {
+        if (story.updatesPlaceholder && !(story.topUpdates && story.topUpdates.length) && !story.featuredUpdate && !(story.priorityUpdates && story.priorityUpdates.length) && !(story.updates && story.updates.length)) {
           const placeholder = document.createElement("p");
           placeholder.className = "updates-placeholder";
           placeholder.textContent = story.updatesPlaceholder;
