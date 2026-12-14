@@ -696,9 +696,15 @@
       outline-offset: 3px;
     }
     @media (max-width: 480px) {
-      .top-story-thumb { width: 96px; height: 68px; }
-      .top-story-main { gap: 10px; }
-      .top-story-placeholder { font-size: 24px; }
+      /* Stack story cards on small screens (Matt's card theme, 2026-12-14):
+         thumbnail full-width on top, text full-width below — the row layout
+         squeezed the text into a narrow column beside the thumb. */
+      .top-story-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+      .top-story-main { flex-direction: column; gap: 10px; }
+      .top-story-placeholder { font-size: 44px; }
+      /* Latest News headlines wrap inside their cards on small screens
+         instead of truncating to one line (desktop keeps the one-liner). */
+      .latest-news-item .latest-news-headline { white-space: normal; }
     }
     .live-updates {
       padding: 16px 18px 15px;
