@@ -465,6 +465,8 @@
     :root[data-theme="dark"] .updated-badge { color:#240812; }
     @keyframes update-blink { 0%, 44%, 100% { opacity:1; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); } 56%, 76% { opacity:.48; box-shadow:0 0 0 7px transparent; } }
     @media (prefers-reduced-motion: reduce) { .updated-badge { animation:none; } }
+  
+    .thumb { width:100%; aspect-ratio:16 / 9; object-fit:cover; border-radius:10px; margin-bottom:16px; display:block; }
   </style>
 </head>
 <body>
@@ -548,12 +550,14 @@
       </div>
       <div class="card-grid">
         <article class="brief-card">
+          <img class="thumb" src="https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2308962282.jpg?c=16x9&amp;q=w_800,c_fill" alt="" loading="lazy">
           <p class="meta-line"><span class="cat">Crime</span> <span class="date">/ December 14, 2026</span></p>
           <h3>17-year-old charged in Jacky Liang's killing pleads not guilty to murder</h3>
           <p>The plea, the charges, and what comes next in the Liang case.</p>
           <a class="read-link" href="https://www.cnn.com/2026/12/14/us/jacky-liang-case-whats-next?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">Read the story &#8594;</a>
         </article>
         <article class="brief-card">
+          <img class="thumb" src="https://gray-wvlt-prod.gtv-cdn.com/resizer/v2/2NZUPCHABBFFDFZ6TX3UQZAJRI.jpg?auth=c89b43e37834843e82f1d03da65f383d411c140043e54cb897d4cfcda3c582a3&amp;width=1200&amp;height=600&amp;smart=true" alt="" loading="lazy">
           <p class="meta-line"><span class="cat">World</span> <span class="date">/ December 14, 2026</span></p>
           <h3>Trump gathers world leaders in south Florida for G20 summit</h3>
           <p>World leaders in Florida for the G20 — the agenda and the stakes.</p>
@@ -561,6 +565,7 @@
         </article>
       
         <article class="brief-card">
+          <img class="thumb" src="https://adfmedia.org/wp-content/uploads/2024/12/SchoolStudents.jpg" alt="" loading="lazy">
           <p class="meta-line"><span class="cat">Courts</span> <span class="date">/ December 14, 2026</span></p>
           <h3>Supreme Court rejects religion case that challenged pronoun rules at schools</h3>
           <p>The Court declined to hear a substitute teacher's challenge to Maryland pronoun rules she said violated her religious beliefs; lower courts rejected her suit.</p>
