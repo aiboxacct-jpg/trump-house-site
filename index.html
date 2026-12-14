@@ -638,7 +638,7 @@
       border-bottom: 4px solid var(--red-deep);
       /* Translucent on purpose (Matt 2026-12-14): the faded eagle watermark
          ghosts through the band like it does behind the rest of the page. */
-      background: color-mix(in srgb, var(--paper-soft) 58%, transparent);
+      background: color-mix(in srgb, var(--paper-soft) 40%, transparent);
     }
     #top-stories-home-body[hidden] { display: none; }
     .top-stories-home .section-heading h2 { font-size: clamp(38px, 5vw, 56px); }
@@ -2251,7 +2251,7 @@
         right: auto;
         left: min(calc(100vw - 64px), 326px);
       }
-      .eagle { object-position: 35% center; opacity: .09; }
+      .eagle { object-position: 50% center; opacity: .14; }
       .mast { grid-template-columns: minmax(0, 1fr); gap: 38px; min-height: auto; }
       .mast-side { grid-template-columns: minmax(0, 1fr); }
       .mast-side > * { min-width: 0; }
@@ -2303,7 +2303,7 @@
       .closing { align-items: flex-start; flex-direction: column; }
       .closing span { text-align: left; }
     }
-    :root[data-theme="dark"] .eagle { opacity: .065; filter: saturate(.35) brightness(.7); }
+    :root[data-theme="dark"] .eagle { opacity: .08; filter: saturate(.35) brightness(.7); }
     .live-updates { margin: 18px 0 4px; }
     .race-tiles-frame {
       position: relative;
