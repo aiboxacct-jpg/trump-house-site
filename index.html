@@ -467,6 +467,13 @@
     @media (prefers-reduced-motion: reduce) { .updated-badge { animation:none; } }
   
     .thumb { width:100%; aspect-ratio:16 / 9; object-fit:cover; border-radius:10px; margin-bottom:16px; display:block; }
+  
+    .live-banner { display: flex; align-items: center; justify-content: center; gap: 10px; background: #102a4c; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.35; padding: 10px 16px; text-align: center; }
+    .live-banner[hidden] { display: none; }
+    .live-banner:hover { background: #174e86; }
+    .live-banner strong { letter-spacing: .06em; }
+    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff4d5e; flex: none; animation: update-blink 1.7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
   </style>
 </head>
 <body>
@@ -493,6 +500,12 @@
     </div>
   </div>
 </header>
+
+<a class="live-banner" id="live-banner" href="https://www.clubhouse.com/house/president-trump-crvth0bjblsu?chs=y3eIerRALr%3AgoLibaop8mvl5wtuSFC9F4BRrVY9r5FOU4Ig6HNHVaw&amp;utm_medium=ch_general_house" target="_blank" rel="noopener noreferrer" hidden>
+  <span class="live-dot" aria-hidden="true"></span>
+  <span><strong>LIVE</strong> &mdash; Trump House is on Clubhouse now &mdash; tap to listen in</span>
+</a>
+
 
 <div class="channels">
   <div class="wrap channels-row">
