@@ -489,6 +489,13 @@
     .topic-form-status.success { color:#1c7a3d; }
     .topic-form-status.error { color:var(--accent); }
     @media (max-width:640px) { .desk-tag { display:none; } }
+  
+    /* ===== UPDATED badge (restored from the old design, Matt 2026-12-14) ===== */
+    .updated-badge { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; margin-left:8px; color:#fff; background:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); font-size:10px; font-weight:700; letter-spacing:.08em; line-height:1.2; text-transform:uppercase; border-radius:999px; vertical-align:middle; animation:update-blink 1.7s ease-in-out infinite; }
+    .updated-badge::before { content:""; width:6px; height:6px; background:currentColor; border-radius:50%; }
+    :root[data-theme="dark"] .updated-badge { color:#240812; }
+    @keyframes update-blink { 0%, 44%, 100% { opacity:1; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); } 56%, 76% { opacity:.48; box-shadow:0 0 0 7px transparent; } }
+    @media (prefers-reduced-motion: reduce) { .updated-badge { animation:none; } }
   </style>
 </head>
 <body>
@@ -542,7 +549,7 @@
       <p class="section-desc" style="margin: -14px 0 38px;">Open a headline for the full story, verified facts, chronology, and direct source links. Charges and disputed claims are labeled apart from established facts.</p>
       <div class="card-grid">
         <article class="brief-card">
-          <p class="meta-line"><span class="cat">Cowpens, South Carolina</span> <span class="date">/ September 30, 2026 · Updated October 7, 2026</span></p>
+          <p class="meta-line"><span class="cat">Cowpens, South Carolina</span> <span class="date">/ September 30, 2026 · Updated October 7, 2026</span> <span class="updated-badge" aria-label="Article updated October 7, 2026">Updated October 7, 2026</span></p>
           <h3>South Carolina Mom Charged in 50-Stab Attack on Her Own Kids</h3>
           <p>Grandmother says 6-year-old Dawson suffered the worst injuries shielding his 3-year-old sister Hazel.</p>
           <button class="read-link brief-toggle" type="button" data-brief="taylor-gosnell-case" aria-expanded="false">Read the brief &#8594;</button>
