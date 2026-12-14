@@ -488,6 +488,7 @@
     .topic-form-status { min-height:1.2em; font-size:14px; color:var(--text); }
     .topic-form-status.success { color:#1c7a3d; }
     .topic-form-status.error { color:var(--accent); }
+    @media (max-width:640px) { .desk-tag { display:none; } }
   </style>
 </head>
 <body>
@@ -897,40 +898,46 @@
       function tickClock() {
         if (!clock) return;
         var now = new Date();
-        var d = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(now);
-        var t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(now);
-        clock.textContent = 'Research desk \u00B7 ' + d + ' \u00B7 ' + t;
+        var dstr = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(now);
+        var tstr = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(now);
+        clock.textContent = 'Research desk \u00B7 ' + dstr + ' \u00B7 ' + tstr;
       }
       tickClock(); window.setInterval(tickClock, 30000);
 
+      var reader = document.getElementById('brief-reader');
+      var closeBtn = document.getElementById('brief-close');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.brief-toggle'));
+      var current = null;
+      function closeReader() {
+        if (reader) reader.hidden = true;
+        current = null;
+        buttons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      }
       function openBrief(id) {
         var panel = document.getElementById('brief-full-' + id);
-        if (!panel) return false;
-        document.querySelectorAll('.brief-full').forEach(function (p) { p.hidden = p !== panel; });
-        document.querySelectorAll('[data-brief]').forEach(function (b) {
+        if (!panel || !reader) return false;
+        current = id;
+        reader.querySelectorAll('.brief-full').forEach(function (a) {
+          a.hidden = a.id !== 'brief-full-' + id;
+        });
+        reader.hidden = false;
+        buttons.forEach(function (b) {
           b.setAttribute('aria-expanded', b.getAttribute('data-brief') === id ? 'true' : 'false');
         });
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return true;
       }
-      document.querySelectorAll('[data-brief]').forEach(function (btn) {
+      buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var id = btn.getAttribute('data-brief');
-          var panel = document.getElementById('brief-full-' + id);
-          if (panel && !panel.hidden) {
-            panel.hidden = true; btn.setAttribute('aria-expanded', 'false');
-          } else { openBrief(id); }
+          if (current === id && reader && !reader.hidden) { closeReader(); return; }
+          openBrief(id);
         });
       });
-      document.querySelectorAll('.brief-close').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.brief-full').forEach(function (p) { p.hidden = true; });
-          document.querySelectorAll('[data-brief]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-        });
-      });
+      if (closeBtn) closeBtn.addEventListener('click', closeReader);
       function route() {
         var h = (location.hash || '').replace('#', '');
-        if (h && document.getElementById('brief-full-' + h)) openBrief(h);
+        if (h) openBrief(h);
       }
       window.addEventListener('hashchange', route);
       route();
