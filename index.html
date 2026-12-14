@@ -774,7 +774,7 @@
     }
     .section-toggle {
       display: inline-flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       padding: 0;
       background: none;
@@ -788,7 +788,7 @@
       color: var(--red);
       font-size: 20px;
       line-height: 1;
-      margin-top: 12px;
+      margin-top: 0;
       transition: transform .2s ease;
     }
     .section-toggle[aria-expanded="true"] .section-chevron { transform: rotate(180deg); }
@@ -979,12 +979,13 @@
     }
     .section-heading {
       display: grid;
-      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+      grid-template-columns: max-content minmax(0, 1fr);
       gap: clamp(28px, 6vw, 76px);
       align-items: end;
       margin-bottom: 30px;
     }
     .section-heading h2 {
+      white-space: nowrap;
       margin: 0;
       color: var(--navy);
       font-family: "Libre Baskerville", Georgia, serif;
@@ -1941,7 +1942,6 @@
       border-bottom: 1px solid var(--line);
     }
     .media .section-heading {
-      grid-template-columns: minmax(0, 1fr);
       margin-bottom: 24px;
     }
     .media-list {
@@ -2395,10 +2395,14 @@
       /* The theme toggle scrolls away with the masthead instead of floating
          over card text while scrolling. */
       .theme-toggle { position: absolute; }
-      .section-chevron { margin-top: 7px; }
+      .section-chevron { margin-top: 0; }
       img, video, iframe { max-width: 100%; }
     }
     @media (max-width: 640px) {
+      /* Section headings stay on one line at phone widths: shrink, never wrap. */
+      .section-heading h2 { font-size: 22px; }
+      .top-stories-home .section-heading h2 { font-size: 30px; }
+      .section-toggle { gap: 8px; }
       /* Menu bar: balanced 2x2 grid; separators hidden so none can dangle
          at the start of a wrapped line. */
       .page-menu {
@@ -2605,6 +2609,7 @@
     <section class="media" id="clips" aria-labelledby="media-title">
       <div class="section-heading">
         <h2 id="media-title"><button class="section-toggle" id="clips-toggle" type="button" aria-expanded="true" aria-controls="clips-body"><span>Trump House Clips</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
+        <p>Open a clip to play it — tap a title to fold it down and hear the media.</p>
       </div>
       <div class="clips-body" id="clips-body">
       <figure class="video-card">
