@@ -628,7 +628,9 @@
       padding: 30px 18px 34px;
       border-top: 4px solid var(--blue);
       border-bottom: 4px solid var(--red-deep);
-      background: var(--paper-soft);
+      /* Translucent on purpose (Matt 2026-12-14): the faded eagle watermark
+         ghosts through the band like it does behind the rest of the page. */
+      background: color-mix(in srgb, var(--paper-soft) 72%, transparent);
     }
     #top-stories-home-body[hidden] { display: none; }
     .top-stories-home .section-heading h2 { font-size: clamp(38px, 5vw, 56px); }
