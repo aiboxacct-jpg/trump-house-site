@@ -798,13 +798,16 @@
     .opinion-card { max-width: 720px; margin: 0 auto; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .opinion-card:last-child { border-bottom: 0; }
     .opinion-card-main { display: flex; gap: 14px; align-items: flex-start; min-width: 0; text-decoration: none; }
-    .opinion-card-thumb { flex: 0 0 auto; width: 150px; height: 84px; border-radius: 8px; object-fit: cover; display: block; background: var(--line); }
+    .opinion-card-thumb { flex: 0 0 auto; width: 300px; height: 168px; border-radius: 8px; object-fit: cover; display: block; background: var(--line); }
     .opinion-card-text { flex: 1 1 auto; min-width: 0; }
     .opinion-card-title { display: block; font-family: "Libre Baskerville", Georgia, serif; font-size: 20px; line-height: 1.3; color: var(--navy); }
     .opinion-card-main:hover .opinion-card-title { color: var(--red-deep); }
     .opinion-card-excerpt { display: block; color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 5px; }
     .opinion-card-meta { display: block; color: var(--muted); font-size: 12.5px; margin-top: 6px; }
-    @media (max-width: 480px) { .opinion-card-thumb { width: 110px; height: 68px; } }
+    @media (max-width: 640px) {
+      .opinion-card-main { flex-direction: column; }
+      .opinion-card-thumb { width: 100%; height: auto; aspect-ratio: 2.5 / 1; }
+    }
     #learning-body[hidden] { display: none; }
     .donation-amounts {
       display: flex;
