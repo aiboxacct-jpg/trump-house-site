@@ -795,14 +795,16 @@
     #story-list[hidden] { display: none; }
     #donations-body[hidden] { display: none; }
     #opinion-body[hidden] { display: none; }
-    .opinion-piece { max-width: 720px; margin: 0 auto; }
-    .opinion-piece-title { font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(26px, 3.4vw, 36px); color: var(--navy); margin: 4px 0 8px; }
-    .opinion-piece-meta { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
-    .opinion-piece-image { width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 0 20px; }
-    .opinion-piece-body p { font-size: 16.5px; line-height: 1.7; margin: 0 0 16px; }
-    .opinion-embed { max-width: 550px; margin: 26px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
-    .opinion-source-label { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-    .opinion-embed .twitter-tweet { margin-left: auto; margin-right: auto; }
+    .opinion-card { max-width: 720px; margin: 0 auto; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .opinion-card:last-child { border-bottom: 0; }
+    .opinion-card-main { display: flex; gap: 14px; align-items: flex-start; min-width: 0; text-decoration: none; }
+    .opinion-card-thumb { flex: 0 0 auto; width: 150px; height: 84px; border-radius: 8px; object-fit: cover; display: block; background: var(--line); }
+    .opinion-card-text { flex: 1 1 auto; min-width: 0; }
+    .opinion-card-title { display: block; font-family: "Libre Baskerville", Georgia, serif; font-size: 20px; line-height: 1.3; color: var(--navy); }
+    .opinion-card-main:hover .opinion-card-title { color: var(--red-deep); }
+    .opinion-card-excerpt { display: block; color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 5px; }
+    .opinion-card-meta { display: block; color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+    @media (max-width: 480px) { .opinion-card-thumb { width: 110px; height: 68px; } }
     #learning-body[hidden] { display: none; }
     .donation-amounts {
       display: flex;
@@ -2637,30 +2639,15 @@
         <h2 id="opinion-title"><button class="section-toggle" id="opinion-toggle" type="button" aria-expanded="true" aria-controls="opinion-body"><span>Opinion</span><span class="section-chevron" aria-hidden="true">▾</span></button></h2>
       </div>
       <div id="opinion-body">
-        <article class="opinion-piece">
-          <h3 class="opinion-piece-title">Is MAGA Anti-War?</h3>
-          <p class="opinion-piece-meta">By TrumpHouse (@TrumpHouseNews) &middot; March 15, 2026</p>
-          <img class="opinion-piece-image" src="opinion-maga-anti-war.jpg" alt="Cover image for the opinion piece 'Is MAGA Anti-War?'" loading="lazy">
-          <div class="opinion-piece-body">
-            <p>Is the MAGA movement actually anti-war?</p>
-            <p>The answer is a little more complicated than a simple yes or no.</p>
-            <p>The modern MAGA movement, closely tied to Donald Trump, often describes its foreign policy philosophy as "<strong>America First</strong>."</p>
-            <p>Many MAGA voters believe the United States spent too much time, money, and lives fighting conflicts overseas, particularly in Iraq and Afghanistan. In their view, those wars were expensive, poorly managed, and ultimately not worth the cost. They argue that the U.S. government should focus more on domestic issues, like the economy, the border, and public safety.</p>
-            <p>Because of this, the MAGA movement often promotes an "<strong>America First</strong>" approach. The core idea is that U.S. leaders should prioritize domestic prosperity, border security, and economic strength over foreign interventions.</p>
-            <p>However, calling MAGA purely "anti-war" can be misleading.</p>
-            <p>While many supporters oppose long-term nation-building wars, the movement still generally supports maintaining a strong military and using force when necessary, especially in cases where it believes national security or American interests are at stake.</p>
-            <p>For example, Donald Trump authorized military strikes in Syria and ordered the killing of Iranian general Qasem Soleimani in 2020.</p>
-            <p>These actions reflect a foreign policy philosophy that critics and supporters alike often describe as "<strong>peace through strength</strong>." The idea is that a powerful military can deter wars rather than encourage them.</p>
-            <p>Within the MAGA coalition itself, views on foreign policy vary. Some voices strongly oppose most overseas military involvement, while others favor a more aggressive stance toward rivals such as China or adversaries like Iran.</p>
-            <p>In other words, MAGA is not a traditional anti-war movement in the sense of rejecting military force entirely. Instead, it tends to argue that the United States should <strong>avoid long, open-ended conflicts while remaining ready to use force when necessary</strong>.</p>
-            <p>Ultimately, the MAGA foreign policy mindset can probably be summarized in one sentence:</p>
-            <p><strong>Avoid endless wars, defend American interests, and keep the U.S. strong enough that enemies think twice before challenging it.</strong></p>
-            <p>What do you think?</p>
-          </div>
-          <div class="opinion-embed">
-            <p class="opinion-source-label">Originally posted on X &mdash; join the discussion:</p>
-            <blockquote class="twitter-tweet"><p lang="zxx" dir="ltr"><a href="https://t.co/FLQ2N1l6u8">https://t.co/FLQ2N1l6u8</a></p>&mdash; TrumpHouse (@TrumpHouseNews) <a href="https://x.com/TrumpHouseNews/status/2033365019723968676?ref_src=twsrc%5Etfw">March 16, 2026</a></blockquote>
-          </div>
+        <article class="opinion-card">
+          <a class="opinion-card-main" href="/opinion/is-maga-anti-war">
+            <img class="opinion-card-thumb" src="opinion-maga-anti-war.jpg" alt="" loading="lazy">
+            <span class="opinion-card-text">
+              <strong class="opinion-card-title">Is MAGA Anti-War?</strong>
+              <span class="opinion-card-excerpt">Is the MAGA movement actually anti-war? The answer is a little more complicated than a simple yes or no.</span>
+              <span class="opinion-card-meta">By TrumpHouse (@TrumpHouseNews) &middot; March 15, 2026 &middot; Read the full piece &rarr;</span>
+            </span>
+          </a>
         </article>
       </div>
     </section>
