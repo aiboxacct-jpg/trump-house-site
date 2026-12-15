@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Script Generator — Trump House</title>
+<meta name="description" content="A Trump House tool: find a YouTube video or browse a channel, then generate a full script in that style. Runs in your browser with your own free YouTube Data API key.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trump House">
+<meta property="og:title" content="YouTube Script Generator — Trump House">
+<meta property="og:description" content="Find a video → generate a full script in that style. A free Trump House tool that runs in your browser.">
+<meta property="og:url" content="https://trump.house/script-generator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --navy:#102a4c; --blue:#174e86; --red:#b31f35; --red-deep:#86172a; --paper:#ffffff; --paper-soft:#f5f7fa; --ink:#111d2d; --muted:#526071; --line:#d7dee7; }
+  @media (prefers-color-scheme: dark) { :root { --navy:#d7e8fa; --blue:#89b9e8; --red:#f07484; --red-deep:#e15268; --paper:#0b1420; --paper-soft:#111d2b; --ink:#e8eef5; --muted:#9db1c6; --line:#26374c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper-soft); color:var(--ink); font-family:"Public Sans", system-ui, sans-serif; }
+  .sg-topbar { border-bottom:3px solid var(--red); background:var(--paper); }
+  .sg-topbar-inner { max-width:1020px; margin:0 auto; padding:14px 18px; display:flex; align-items:baseline; gap:14px; }
+  .sg-wordmark { font-family:"Libre Baskerville", Georgia, serif; font-weight:700; font-size:22px; color:var(--navy); text-decoration:none; }
+  .sg-crumb { color:var(--muted); font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+  .sg-back { margin-left:auto; color:var(--blue); font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .sg-back:hover { color:var(--red-deep); }
+  main { max-width:1020px; margin:0 auto; padding:26px 18px 48px; position:relative; z-index:1; }
+  .sg-intro { font-size:16px; line-height:1.6; color:var(--muted); margin:0 0 18px; }
+  .sg-intro strong { color:var(--ink); }
+  .tool { border:2px solid #102a4c; border-top:5px solid #b31f35; border-radius:14px; overflow:hidden; background:#0f0f0f; box-shadow:0 10px 30px rgba(16,42,76,.18); }
+  .sg-eagle { position:fixed; right:-40px; bottom:-30px; width:520px; max-width:70vw; opacity:.07; pointer-events:none; z-index:0; }
+  footer { border-top:1px solid var(--line); padding:18px; text-align:center; color:var(--muted); font-size:13px; position:relative; z-index:1; }
+  footer a { color:var(--blue); }
+
+  /* ---- tool styles (scoped) ---- */
+  .tool * { box-sizing: border-box; margin: 0; padding: 0; }
+  .tool { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; }
+  .tool .header { background: linear-gradient(135deg, #ff0000, #cc0000); padding: 24px 20px; text-align: center; }
+  .tool .header h1 { font-size: 28px; font-weight: 800; }
+  .tool .header p { opacity: .85; margin-top: 6px; font-size: 14px; }
+  .tool .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .tool .card { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .tool .card h2 { font-size: 18px; margin-bottom: 14px; color: #ff4444; }
+  .tool .card h3 { font-size: 15px; margin: 14px 0 8px; color: #ddd; }
+  .tool label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; }
+  .tool input[type="text"], .tool input[type="password"], .tool select, .tool textarea { width: 100%; padding: 11px 12px; background: #2a2a2a; border: 1px solid #444; border-radius: 8px; color: #fff; font-size: 14px; margin-bottom: 12px; }
+  .tool textarea { min-height: 110px; resize: vertical; font-family: inherit; line-height: 1.5; }
+  .tool input:focus, .tool select:focus, .tool textarea:focus { outline: none; border-color: #ff0000; }
+  .tool .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tool .row > div { flex: 1; min-width: 180px; }
+  .tool button { background: #ff0000; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s; }
+  .tool button:hover { background: #cc0000; }
+  .tool button.secondary { background: #333; }
+  .tool button.secondary:hover { background: #444; }
+  .tool button:disabled { background: #555; cursor: not-allowed; }
+  .tool .status { padding: 12px; border-radius: 8px; font-size: 14px; margin-top: 10px; display: none; }
+  .tool .status.error { background: #3d1515; border: 1px solid #ff4444; color: #ff9999; display: block; }
+  .tool .status.success { background: #153d1e; border: 1px solid #44ff77; color: #99ffbb; display: block; }
+  .tool .status.info { background: #152a3d; border: 1px solid #4499ff; color: #99ccff; display: block; }
+  .tool .video-list { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+  .tool .video-item { display: flex; gap: 12px; background: #2a2a2a; border: 2px solid #333; border-radius: 10px; padding: 10px; cursor: pointer; transition: border-color .2s; align-items: center; }
+  .tool .video-item:hover { border-color: #666; }
+  .tool .video-item.selected { border-color: #ff0000; background: #332222; }
+  .tool .video-item img { width: 120px; height: 68px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+  .tool .video-item .vinfo { flex: 1; min-width: 0; }
+  .tool .video-item .vtitle { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tool .video-item .vmeta { font-size: 12px; color: #aaa; margin-top: 4px; }
+  .tool .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+  .tool .badge.eligible { background: #1db954; color: #fff; }
+  .tool .badge.noteligible { background: #555; color: #ccc; }
+  .tool .badge.unknown { background: #8a6d00; color: #fff; }
+  .tool .channel-box { display: flex; gap: 14px; align-items: center; background: #2a2a2a; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .tool .channel-box img { width: 64px; height: 64px; border-radius: 50%; }
+  .tool .channel-box .cname { font-size: 17px; font-weight: 700; }
+  .tool .channel-box .cmeta { font-size: 13px; color: #aaa; margin-top: 3px; }
+  .tool .output { background: #141414; border: 1px solid #333; border-radius: 8px; padding: 16px; white-space: pre-wrap; line-height: 1.65; font-size: 14px; max-height: 500px; overflow-y: auto; }
+  .tool .script-section { margin-bottom: 6px; }
+  .tool .script-section .label { color: #ff6666; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .tool .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .tool .small { font-size: 12px; color: #888; margin-top: 8px; line-height: 1.5; }
+  .tool .small a { color: #66aaff; }
+  .tool .hidden { display: none !important; }
+  .tool .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 8px; }
+  .tool .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tool .tab { padding: 9px 18px; background: #2a2a2a; border: 1px solid #444; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: #ccc; }
+  .tool .tab.active { background: #ff0000; color: #fff; border-color: #ff0000; }
+  .tool details { margin-top: 10px; }
+  .tool summary { cursor: pointer; color: #66aaff; font-size: 13px; }
+  .tool details ol { margin: 10px 0 0 20px; font-size: 13px; color: #bbb; line-height: 1.8; }
+  @keyframes spin { to { transform: rotate(360deg); }
+</style>
+</head>
+<body>
+  <div class="sg-topbar">
+    <div class="sg-topbar-inner">
+      <a class="sg-wordmark" href="/">Trump House</a>
+      <span class="sg-crumb">Tools</span>
+      <a class="sg-back" href="/">&larr; Front page</a>
+    </div>
+  </div>
+  <img class="sg-eagle" src="/eagle-watermark.webp" alt="" aria-hidden="true">
+  <main>
+    <p class="sg-intro"><strong>A Trump House tool.</strong> Find a YouTube video — by search, by link, or by browsing a channel — and generate a full script in that style, ready to copy or download. It runs entirely in your browser: bring your own free YouTube Data API key (Step 0 shows how), and it stays stored only on your device.</p>
+    <div class="tool">
+<div class="header">
+  <h1>🎬 YouTube Script Generator</h1>
+  <p>Find a video → generate a full script in that style</p>
+</div>
+
+<div class="container">
+
+  <!-- API SETUP -->
+  <div class="card" id="apiCard">
+    <h2>⚙️ Step 0: YouTube API Key</h2>
+    <label>Your YouTube Data API v3 Key</label>
+    <input type="password" id="apiKey" placeholder="Paste your API key here">
+    <div class="row">
+      <div><button onclick="saveApiKey()">Save Key</button></div>
+    </div>
+    <div class="status" id="apiStatus"></div>
+    <details>
+      <summary>How do I get a free API key?</summary>
+      <ol>
+        <li>Go to <a href="https://console.cloud.google.com/" target="_blank" style="color:#66aaff">console.cloud.google.com</a></li>
+        <li>Create a new project (top bar → New Project)</li>
+        <li>Go to "APIs & Services" → "Library" → search "YouTube Data API v3" → Enable</li>
+        <li>Go to "APIs & Services" → "Credentials" → "Create Credentials" → "API Key"</li>
+        <li>Copy the key and paste it above</li>
+      </ol>
+    </details>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" id="tabSearch" onclick="switchTab('search')">🔍 Search Videos</div>
+    <div class="tab" id="tabUrl" onclick="switchTab('url')">🔗 Paste URL / ID</div>
+    <div class="tab" id="tabChannel" onclick="switchTab('channel')">📺 Browse Channel</div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="card" id="panelSearch">
+    <h2>Step 1: Search for a Video</h2>
+    <div class="row">
+      <div style="flex:2"><label>Search topic</label><input type="text" id="searchQuery" placeholder="e.g. how to invest in stocks"></div>
+      <div><label>Max results</label>
+        <select id="searchMax">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </div>
+    <button id="searchBtn" onclick="searchVideos()">Search Videos</button>
+    <div class="status" id="searchStatus"></div>
+    <div id="searchResults" style="margin-top:16px"></div>
+  </div>
+
+  <!-- URL -->
+  <div class="card hidden" id="panelUrl">
+    <h2>Step 1: Paste a Video URL or ID</h2>
+    <label>YouTube URL or Video ID</label>
+    <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=... or just the ID">
+    <button onclick="loadFromUrl()">Load Video</button>
+    <div class="status" id="urlStatus"></div>
+    <div id="urlResult" style="margin-top:16px"></div>
+  </div>
+
+  <!-- CHANNEL -->
+  <div class="card hidden" id="panelChannel">
+    <h2>Step 1: Browse a Channel</h2>
+    <label>Channel URL, @handle, or Channel ID</label>
+    <input type="text" id="channelInput" placeholder="e.g. @MrBeast or https://www.youtube.com/@MrBeast">
+    <button id="channelBtn" onclick="loadChannel()">Load Channel</button>
+    <div class="status" id="channelStatus"></div>
+    <div id="channelInfo" style="margin-top:16px"></div>
+    <div class="row hidden" id="channelSortRow" style="margin-top:6px">
+      <div><label>Sort videos by</label>
+        <select id="channelSort" onchange="renderChannelVideos()">
+          <option value="date">Newest first</option>
+          <option value="views">Most views</option>
+          <option value="likes">Most likes</option>
+        </select>
+      </div>
+      <div><label>Show</label>
+        <select id="channelShow" onchange="renderChannelVideos()">
+          <option value="25" selected>25 videos</option>
+          <option value="50">50 videos</option>
+        </select>
+      </div>
+    </div>
+    <div id="channelVideos" style="margin-top:14px"></div>
+  </div>
+
+  <!-- SELECTED VIDEO -->
+  <div class="card hidden" id="selectedCard">
+    <h2>✅ Selected Video</h2>
+    <div id="selectedInfo"></div>
+  </div>
+
+  <!-- SCRIPT OPTIONS -->
+  <div class="card hidden" id="optionsCard">
+    <h2>Step 2: Script Options</h2>
+    <div class="row">
+      <div><label>Target length</label>
+        <select id="optLength">
+          <option value="short">Short (~3 min / 450 words)</option>
+          <option value="medium" selected>Medium (~8 min / 1,200 words)</option>
+          <option value="long">Long (~15 min / 2,200 words)</option>
+        </select>
+      </div>
+      <div><label>Tone</label>
+        <select id="optTone">
+          <option value="energetic and engaging">Energetic</option>
+          <option value="calm and educational">Calm / Educational</option>
+          <option value="funny and casual">Funny / Casual</option>
+          <option value="serious and authoritative">Serious / Authoritative</option>
+          <option value="dramatic and suspenseful">Dramatic</option>
+        </select>
+      </div>
+      <div><label>Style</label>
+        <select id="optStyle">
+          <option value="talking-head explainer">Explainer</option>
+          <option value="listicle countdown">Listicle / Countdown</option>
+          <option value="story-driven narrative">Story / Narrative</option>
+          <option value="tutorial step-by-step">Tutorial</option>
+          <option value="documentary style">Documentary</option>
+        </select>
+      </div>
+    </div>
+    <label>Your topic / angle (optional — leave blank to mirror the original video's topic)</label>
+    <input type="text" id="optTopic" placeholder="e.g. the same topic, but for beginners in 2026">
+    <button id="genBtn" onclick="generateScript()">🎬 Generate Script</button>
+    <div class="status" id="genStatus"></div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="card hidden" id="outputCard">
+    <h2>📜 Your Script</h2>
+    <div class="output" id="scriptOutput"></div>
+    <div class="actions">
+      <button class="secondary" onclick="copyScript()">📋 Copy Script</button>
+      <button class="secondary" onclick="downloadScript()">⬇️ Download .txt</button>
+      <button class="secondary" onclick="regenerate()">🔄 Regenerate Variation</button>
+    </div>
+  </div>
+
+</div>
+    </div>
+  </main>
+  <footer>Tools &middot; <a href="/">Trump House</a> &middot; <a href="/archive.html">All stories</a></footer>
+<script>
+let API_KEY = localStorage.getItem('yt_api_key') || '';
+let selectedVideo = null;
+let channelVideosData = [];
+let lastScript = '';
+
+if (API_KEY) document.getElementById('apiKey').value = API_KEY;
+
+function switchTab(tab) {
+  ['search','url','channel'].forEach(t => {
+    document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+  });
+}
+
+function showStatus(id, msg, type) {
+  const el = document.getElementById(id);
+  el.className = 'status ' + type;
+  el.innerHTML = msg;
+}
+function hideStatus(id) { document.getElementById(id).className = 'status'; }
+
+function saveApiKey() {
+  API_KEY = document.getElementById('apiKey').value.trim();
+  if (!API_KEY) return showStatus('apiStatus', 'Please paste an API key first.', 'error');
+  localStorage.setItem('yt_api_key', API_KEY);
+  showStatus('apiStatus', '✅ API key saved in your browser.', 'success');
+}
+
+function requireKey(statusId) {
+  if (!API_KEY) { showStatus(statusId, '⚠️ Add your YouTube API key in Step 0 first.', 'error'); return false; }
+  return true;
+}
+
+async function ytFetch(url, statusId) {
+  const res = await fetch(url);
+  const data = await res.json();
+  if (!res.ok) {
+    const msg = (data.error && data.error.message) || ('HTTP ' + res.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------------- ELIGIBILITY (best-effort estimates) ---------------- */
+function estimateEligibility(video) {
+  const views = parseInt(video.statistics && video.statistics.viewCount || 0);
+  const durationSec = parseDuration(video.contentDetails && video.contentDetails.duration);
+  // Rough average view duration assumption: ~40% of video length watched
+  const estWatchHours = views * durationSec * 0.4 / 3600;
+  return { views, durationSec, estWatchHours };
+}
+
+function eligibilityBadge(video) {
+  if (!video.statistics || !video.contentDetails) return '<span class="badge unknown">Eligibility: N/A</span>';
+  const published = new Date(video.snippet.publishedAt);
+  const ageDays = (Date.now() - published.getTime()) / 86400000;
+  if (ageDays < 365) return '<span class="badge unknown">Too new to judge (under 12 months)</span>';
+  const e = estimateEligibility(video);
+  // Very rough heuristic only — real YPP check is channel-level, not per-video
+  if (e.estWatchHours >= 4000) return '<span class="badge eligible">Likely YPP-eligible views*</span>';
+  return '<span class="badge noteligible">Below est. threshold*</span>';
+}
+
+/* ---------------- SEARCH ---------------- */
+async function searchVideos() {
+  if (!requireKey('searchStatus')) return;
+  const q = document.getElementById('searchQuery').value.trim();
+  if (!q) return showStatus('searchStatus', 'Type a search topic first.', 'error');
+  const max = document.getElementById('searchMax').value;
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Searching...';
+  hideStatus('searchStatus');
+  try {
+    const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=${max}&q=${encodeURIComponent(q)}&key=${API_KEY}`;
+    const sData = await ytFetch(searchUrl, 'searchStatus');
+    const ids = sData.items.map(i => i.id.videoId).join(',');
+    if (!ids) { showStatus('searchStatus', 'No videos found.', 'info'); document.getElementById('searchResults').innerHTML = ''; return; }
+    const vData = await ytFetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${ids}&key=${API_KEY}`, 'searchStatus');
+    renderVideoList(vData.items, 'searchResults');
+    showStatus('searchStatus', `✅ Found ${vData.items.length} videos. Click one to select it.`, 'success');
+  } catch (e) {
+    showStatus('searchStatus', '❌ Error: ' + escapeHtml(e.message), 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Search Videos';
+  }
+}
+
+/* ---------------- URL ---------------- */
+function extractVideoId(input) {
+  input = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
+  const m = input.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+async function loadFromUrl() {
+  if (!requireKey('urlStatus')) return;
+  const id = extractVideoId(document.getElementById('urlInput').value);
+  if (!id) return showStatus('urlStatus', 'That does not look like a valid YouTube URL or ID.', 'error');
+  hideStatus('urlStatus');
+  try {
+    const vData = await ytFetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${id}&key=${API_KEY}`, 'urlStatus');
+    if (!vData.items.length) return showStatus('urlStatus', 'Video not found.', 'error');
+    renderVideoList(vData.items, 'urlResult');
+    showStatus('urlStatus', '✅ Video loaded. Click it to select.', 'success');
+  } catch (e) {
+    showStatus('urlStatus', '❌ Error: ' + escapeHtml(e.message), 'error');
+  }
+}
+
+/* ---------------- CHANNEL ---------------- */
+async function resolveChannelId(input) {
+  input = input.trim();
+  if (/^UC[a-zA-Z0-9_-]{22}$/.test(input)) return input;
+  let handle = null;
+  const hm = input.match(/@([a-zA-Z0-9_.-]+)/);
+  if (hm) handle = '@' + hm[1];
+  else if (!input.includes('/') && !input.includes(' ')) handle = '@' + input.replace(/^@/, '');
+  if (handle) {
+    const d = await ytFetch(`https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=${encodeURIComponent(handle)}&key=${API_KEY}`);
+    if (d.items && d.items.length) return d.items[0].id;
+  }
+  const um = input.match(/channel\/(UC[a-zA-Z0-9_-]{22})/);
+  if (um) return um[1];
+  // Legacy username fallback
+  const name = input.split('/').filter(Boolean).pop().replace('@','');
+  const d2 = await ytFetch(`https://www.googleapis.com/youtube/v3/channels?part=id&forUsername=${encodeURIComponent(name)}&key=${API_KEY}`);
+  if (d2.items && d2.items.length) return d2.items[0].id;
+  return null;
+}
+
+async function loadChannel() {
+  if (!requireKey('channelStatus')) return;
+  const input = document.getElementById('channelInput').value;
+  if (!input.trim()) return showStatus('channelStatus', 'Enter a channel URL, handle, or ID.', 'error');
+  const btn = document.getElementById('channelBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Loading...';
+  hideStatus('channelStatus');
+  document.getElementById('channelInfo').innerHTML = '';
+  document.getElementById('channelVideos').innerHTML = '';
+  try {
+    const channelId = await resolveChannelId(input);
+    if (!channelId) throw new Error('Could not find that channel. Try the full channel URL.');
+    const cData = await ytFetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=${channelId}&key=${API_KEY}`);
+    const ch = cData.items[0];
+    const uploadsId = ch.contentDetails.relatedPlaylists.uploads;
+    document.getElementById('channelInfo').innerHTML = `
+      <div class="channel-box">
+        <img src="${ch.snippet.thumbnails.default.url}" alt="">
+        <div>
+          <div class="cname">${escapeHtml(ch.snippet.title)}</div>
+          <div class="cmeta">${formatNumber(ch.statistics.subscriberCount)} subscribers • ${formatNumber(ch.statistics.videoCount)} videos • ${formatNumber(ch.statistics.viewCount)} total views</div>
+          <div class="cmeta">YouTube Partner Program Requirements: 1,000 subscribers and 4,000 watch hours in the past 12 months (or 10M Shorts views in 90 days)</div>
+        </div>
+      </div>`;
+    // Fetch up to 50 uploads
+    const pData = await ytFetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${uploadsId}&key=${API_KEY}`);
+    const ids = pData.items.map(i => i.contentDetails.videoId).join(',');
+    const vData = await ytFetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${ids}&key=${API_KEY}`);
+    channelVideosData = vData.items;
+    document.getElementById('channelSortRow').classList.remove('hidden');
+    renderChannelVideos();
+    showStatus('channelStatus', `✅ Loaded ${channelVideosData.length} videos. Click one to select it.`, 'success');
+  } catch (e) {
+    showStatus('channelStatus', '❌ Error: ' + escapeHtml(e.message), 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Load Channel';
+  }
+}
+
+function renderChannelVideos() {
+  const sort = document.getElementById('channelSort').value;
+  const show = parseInt(document.getElementById('channelShow').value);
+  let vids = [...channelVideosData];
+  if (sort === 'views') vids.sort((a,b) => (b.statistics.viewCount||0) - (a.statistics.viewCount||0));
+  else if (sort === 'likes') vids.sort((a,b) => (b.statistics.likeCount||0) - (a.statistics.likeCount||0));
+  else vids.sort((a,b) => new Date(b.snippet.publishedAt) - new Date(a.snippet.publishedAt));
+  renderVideoList(vids.slice(0, show), 'channelVideos');
+}
+
+/* ---------------- VIDEO LIST ---------------- */
+function renderVideoList(videos, containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '<div class="video-list">' + videos.map(v => `
+    <div class="video-item" data-id="${v.id}" onclick="selectVideo('${v.id}', this)">
+      <img src="${v.snippet.thumbnails.medium ? v.snippet.thumbnails.medium.url : v.snippet.thumbnails.default.url}" alt="">
+      <div class="vinfo">
+        <div class="vtitle">${escapeHtml(v.snippet.title)} ${eligibilityBadge(v)}</div>
+        <div class="vmeta">${escapeHtml(v.snippet.channelTitle)} • ${formatNumber(v.statistics && v.statistics.viewCount)} views • ${new Date(v.snippet.publishedAt).toLocaleDateString()}</div>
+      </div>
+    </div>`).join('') + '</div>';
+  el._videos = videos;
+}
+
+function selectVideo(id, el) {
+  document.querySelectorAll('.video-item').forEach(i => i.classList.remove('selected'));
+  if (el) el.classList.add('selected');
+  // Find video object from whichever container holds it
+  let video = null;
+  ['searchResults','urlResult','channelVideos'].forEach(cid => {
+    const c = document.getElementById(cid);
+    if (c && c._videos) { const f = c._videos.find(v => v.id === id); if (f) video = f; }
+  });
+  if (!video) return;
+  selectedVideo = video;
+  const e = estimateEligibility(video);
+  document.getElementById('selectedInfo').innerHTML = `
+    <div class="channel-box">
+      <img src="${video.snippet.thumbnails.default.url}" style="border-radius:8px;width:120px;height:90px;object-fit:cover" alt="">
+      <div>
+        <div class="cname" style="font-size:15px">${escapeHtml(video.snippet.title)}</div>
+        <div class="cmeta">${escapeHtml(video.snippet.channelTitle)} • ${formatNumber(video.statistics.viewCount)} views • ${formatNumber(video.statistics.likeCount)} likes • ${formatNumber(video.statistics.commentCount)} comments</div>
+        <div class="cmeta">Duration: ${Math.round(e.durationSec/60)} min • Est. watch hours from this video: ~${formatNumber(Math.round(e.estWatchHours))}*</div>
+      </div>
+    </div>
+    <p class="small">* Eligibility and watch-hour figures are rough estimates only. Actual YouTube Partner Program eligibility is measured at the channel level inside YouTube Studio, not per video.</p>`;
+  document.getElementById('selectedCard').classList.remove('hidden');
+  document.getElementById('optionsCard').classList.remove('hidden');
+  document.getElementById('selectedCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* ---------------- SCRIPT GENERATION (template-based) ---------------- */
+function generateScript() {
+  if (!selectedVideo) return showStatus('genStatus', 'Select a video first.', 'error');
+  const tone = document.getElementById('optTone').value;
+  const style = document.getElementById('optStyle').value;
+  const length = document.getElementById('optLength').value;
+  const customTopic = document.getElementById('optTopic').value.trim();
+  const title = selectedVideo.snippet.title;
+  const topic = customTopic || cleanTopic(title);
+  const channel = selectedVideo.snippet.channelTitle;
+  const views = parseInt(selectedVideo.statistics.viewCount || 0);
+
+  const wordTargets = { short: 450, medium: 1200, long: 2200 };
+  const sections = length === 'short' ? 3 : length === 'medium' ? 5 : 7;
+
+  const hooks = [
+    `What if everything you thought you knew about ${topic} was wrong?`,
+    `This is the video I wish existed when I started with ${topic}.`,
+    `In the next few minutes, I'm going to break down ${topic} in a way nobody else is talking about.`,
+    `Stop scrolling — if you care about ${topic}, this is the breakdown you need.`
+  ];
+  const hook = hooks[Math.floor(Math.random() * hooks.length)];
+
+  const sectionTitles = [
+    `Why ${topic} matters right now`,
+    `The background you need to know`,
+    `The key insight most people miss`,
+    `Breaking it down, step by step`,
+    `The turning point`,
+    `Common mistakes and myths`,
+    `What this means for you`,
+    `Taking it to the next level`
+  ];
+
+  let out = '';
+  out += `TITLE: ${titleCase(topic)} — Full Script\n`;
+  out += `STYLE: ${style} | TONE: ${tone} | TARGET: ~${wordTargets[length]} words\n`;
+  out += `INSPIRED BY: "${title}" by ${channel} (${formatNumber(views)} views)\n`;
+  out += `\n==================================================\n\n`;
+  out += `[HOOK — 0:00]\n"${hook}"\n\n`;
+  out += `[INTRO]\n"Hey everyone, welcome back to the channel. Today we're diving into ${topic}. If you're new here, I make videos that break down topics like this in a ${tone} way — no fluff, just the good stuff. Let's get into it."\n\n`;
+  out += `[RETENTION SETUP]\n"Stick around until the end, because the last point is the one that changes how most people think about ${topic} entirely."\n\n`;
+
+  for (let i = 0; i < sections; i++) {
+    out += `[SECTION ${i+1} — ${sectionTitles[i].toUpperCase()}]\n`;
+    out += `"Let's talk about ${sectionTitles[i].charAt(0).toLowerCase() + sectionTitles[i].slice(1)}. "\n`;
+    out += `"Here's the thing most people get wrong about this: they focus on the surface level. But when you actually look at the details, a different picture emerges. Consider the evidence, look at the examples, and you'll start to see the pattern."\n`;
+    out += `"[B-ROLL / ON-SCREEN TEXT: key stat or quote about ${topic}]"\n`;
+    out += `"And this leads directly into the next point, which is where it gets really interesting."\n\n`;
+  }
+
+  out += `[MID-ROLL CTA]\n"If you're getting value from this, hit that subscribe button — I post videos like this every week, and the next one goes even deeper."\n\n`;
+  out += `[CLIMAX / KEY TAKEAWAY]\n"So here's the bottom line on ${topic}: the people who understand this early are the ones who benefit most. Don't just watch — apply it."\n\n`;
+  out += `[OUTRO]\n"That's it for today. Drop a comment and tell me your take on ${topic} — I read every single one. Like the video if it helped, and I'll see you in the next one."\n\n`;
+  out += `[END SCREEN — 20 seconds]\n[Suggested next video card + subscribe button animation]\n`;
+
+  lastScript = out;
+  document.getElementById('scriptOutput').textContent = out;
+  document.getElementById('outputCard').classList.remove('hidden');
+  document.getElementById('outputCard').scrollIntoView({ behavior: 'smooth' });
+  showStatus('genStatus', '✅ Script generated below.', 'success');
+}
+
+function cleanTopic(title) {
+  return title.replace(/[|#].*$/, '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function titleCase(s) { return s.replace(/\b\w/g, c => c.toUpperCase()); }
+
+function regenerate() { generateScript(); }
+
+function copyScript() {
+  navigator.clipboard.writeText(lastScript).then(() => alert('Script copied to clipboard!'));
+}
+
+function downloadScript() {
+  const blob = new Blob([lastScript], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'youtube-script.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------------- HELPERS ---------------- */
+function formatNumber(n) {
+  n = parseInt(n || 0);
+  if (n >= 1e9) return (n/1e9).toFixed(1) + 'B';
+  if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n/1e3).toFixed(1) + 'K';
+  return String(n);
+}
+
+function parseDuration(iso) {
+  if (!iso) return 0;
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return 0;
+  return (parseInt(m[1]||0)*3600) + (parseInt(m[2]||0)*60) + parseInt(m[3]||0);
+}
+</script>
+</body>
+</html>
