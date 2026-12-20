@@ -409,6 +409,17 @@
   .clip-desc { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 4px 0 12px; }
   .clip-video { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #0b1420; }
   .clip-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .clip-embed-suno { border-radius: 10px; overflow: hidden; background: #0b1420; }
+  .clip-embed-suno iframe { width: 100%; height: 240px; border: 0; display: block; }
+  .clip-new-link {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 10px 4px; box-sizing: border-box;
+    border-top: 1px solid var(--line);
+    color: var(--accent); font-size: 14.5px; font-weight: 700;
+    text-decoration: none;
+  }
+  .clip-new-link svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--accent); }
+  .clip-new-link:hover { text-decoration: underline; }
   .clip-share {
     display: inline-block; margin-top: 12px;
     color: var(--accent); font-weight: 700; font-size: 13.5px; text-decoration: none;
@@ -543,6 +554,7 @@
           <p class="hero-media-title">Clubhouse Intro</p>
           <audio class="hero-audio" id="hero-audio" controls preload="none" src="https://trump.house/media/Oppa_MAGA_Style.mp3"></audio>
           <div class="clip-list" role="list">
+            <a class="clip-new-link" href="#media-into-my-life"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Into My Life — new song · listen in Clips</span></a>
             <button class="clip-row active" type="button" data-src="https://trump.house/media/Oppa_MAGA_Style.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Oppa MAGA Style</span></button>
             <button class="clip-row" type="button" data-src="https://trump.house/media/Trump_House_Christmas_Song.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>A Trump House Christmas Song — Credit: Serendipity</span></button>
             <button class="clip-row" type="button" data-src="https://trump.house/media/HERE_I_GO.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Here I go!</span></button>
@@ -752,7 +764,14 @@
       </div>
       <p class="section-desc">Open a clip to play it — tap a title to fold it down and hear the media.</p>
       <div class="clip-grid">
-<article class="clip-card" id="media-oppa-maga-style">
+<article class="clip-card" id="media-into-my-life">
+          <button class="clip-head" type="button" aria-expanded="false"><span class="clip-head-title">Into My Life</span><span class="clip-kind">Audio</span><span class="clip-chev">&#8250;</span></button>
+          <div class="clip-body" hidden>
+            <div class="clip-embed-suno"><iframe data-src="https://suno.com/embed/44e5ee4d-bd39-4587-9dba-28e64e011b81" title="Into My Life" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <a class="clip-share" href="https://x.com/intent/tweet?text=Into%20My%20Life%20%E2%80%94%20Trump%20House%20Clips&url=https%3A//trump.house/%23media-into-my-life" target="_blank" rel="noopener noreferrer">Share on X</a>
+          </div>
+        </article>
+        <article class="clip-card" id="media-oppa-maga-style">
           <button class="clip-head" type="button" aria-expanded="false"><span class="clip-head-title">Oppa MAGA Style</span><span class="clip-kind">Audio</span><span class="clip-chev">&#8250;</span></button>
           <div class="clip-body" hidden>
             <audio controls preload="none" src="https://trump.house/media/Oppa_MAGA_Style.mp3"></audio>
