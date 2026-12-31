@@ -489,7 +489,22 @@
     .live-banner strong { letter-spacing: .06em; }
     .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff4d5e; flex: none; animation: update-blink 1.7s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
-  </style>
+  
+    .nav-donate { animation: navDonatePulse 1.4s ease-in-out infinite; font-weight: 700; }
+    @keyframes navDonatePulse {
+      0%, 100% { color: #00a83e; text-shadow: 0 0 4px rgba(0, 200, 83, .35); }
+      50% { color: #25e065; text-shadow: 0 0 12px rgba(0, 230, 118, .95); }
+    }
+    .support-blink { animation: supportPulse 1.4s ease-in-out infinite; }
+    @keyframes supportPulse {
+      0%, 100% { background: var(--accent); box-shadow: none; }
+      50% { background: #00b33c; box-shadow: 0 0 16px rgba(0, 200, 83, .75); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-donate, .support-blink { animation: none; }
+      .nav-donate { color: #00a83e; }
+    }
+</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -511,7 +526,7 @@
       <a href="#opinion">Opinion</a>
       <a href="#clips">Media</a>
       <a href="#learning">Learning &amp; Future of The Party</a>
-        <a href="#donations">Donate</a>
+        <a href="#donations" class="nav-donate">Donate</a>
       
     </nav>
     <div class="header-actions">
@@ -519,7 +534,7 @@
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15.5A8.4 8.4 0 0 1 8.5 3.6 8.5 8.5 0 1 0 20.4 15.5Z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
       </button>
-      <a class="support-btn" href="#donations">Support us</a>
+      <a class="support-btn support-blink" href="#donations">Support us</a>
     </div>
   </div>
 </header>
