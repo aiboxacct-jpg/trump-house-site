@@ -538,6 +538,34 @@
 </div>
 
 <main>
+  <section class="section" id="nominations">
+    <style>
+      .nom-frame { position: relative; border: 3px solid #c9a227; border-radius: 18px; padding: 34px 22px 26px; background: linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow: 0 0 0 6px rgba(201,162,39,.18), 0 0 34px rgba(201,162,39,.35); overflow: hidden; }
+      .nom-frame::before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed rgba(201,162,39,.65); border-radius: 12px; pointer-events: none; }
+      .nom-frame::after { content: ""; position: absolute; top: 0; left: -80%; width: 60%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,215,120,.20), transparent); animation: nomShimmer 4.5s ease-in-out infinite; pointer-events: none; }
+      @keyframes nomShimmer { 0% { left: -80%; } 55% { left: 130%; } 100% { left: 130%; } }
+      .nom-stars { text-align: center; color: #c9a227; font-size: 20px; letter-spacing: 10px; margin: 0 0 6px; }
+      .nom-eyebrow { text-align: center; color: var(--accent); font-weight: 700; letter-spacing: 3px; font-size: 12px; text-transform: uppercase; margin: 0 0 8px; }
+      .nom-frame h2 { text-align: center; margin: 0 0 10px; }
+      .nom-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 20px; }
+      .nom-form { position: relative; z-index: 1; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+      .nom-open { text-align: center; margin: 16px 0 4px; position: relative; z-index: 1; }
+    </style>
+    <div class="wrap">
+      <div class="nom-frame">
+        <p class="nom-stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+        <p class="nom-eyebrow">End of Year Special</p>
+        <h2>Clubhouse End-of-Year Nominations</h2>
+        <p class="nom-sub">It&rsquo;s time to honor the best of the year in the room. Cast your nominations below &mdash; the voices, moments and members that made Trump House what it was this year.</p>
+        <div class="nom-form">
+          <iframe width="100%" height="720" src="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__rdoBntUOUw3WU8wNlVSWjg2TUVFNDdGTFBYWjEySi4u&amp;embed=true&amp;utm_source=clubhouse&amp;route=shorturl" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen title="Clubhouse End-of-Year Nominations form"></iframe>
+        </div>
+        <p class="nom-open"><a class="read-link" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__rdoBntUOUw3WU8wNlVSWjg2TUVFNDdGTFBYWjEySi4u" target="_blank" rel="noopener noreferrer">Form not loading? Open it in a new tab &#8594;</a></p>
+        <p class="nom-stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+      </div>
+    </div>
+  </section>
+
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -578,33 +606,7 @@
   </section>
 
   
-  <section class="section" id="nominations">
-    <style>
-      .nom-frame { position: relative; border: 3px solid #c9a227; border-radius: 18px; padding: 34px 22px 26px; background: linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow: 0 0 0 6px rgba(201,162,39,.18), 0 0 34px rgba(201,162,39,.35); overflow: hidden; }
-      .nom-frame::before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed rgba(201,162,39,.65); border-radius: 12px; pointer-events: none; }
-      .nom-frame::after { content: ""; position: absolute; top: 0; left: -80%; width: 60%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,215,120,.20), transparent); animation: nomShimmer 4.5s ease-in-out infinite; pointer-events: none; }
-      @keyframes nomShimmer { 0% { left: -80%; } 55% { left: 130%; } 100% { left: 130%; } }
-      .nom-stars { text-align: center; color: #c9a227; font-size: 20px; letter-spacing: 10px; margin: 0 0 6px; }
-      .nom-eyebrow { text-align: center; color: var(--accent); font-weight: 700; letter-spacing: 3px; font-size: 12px; text-transform: uppercase; margin: 0 0 8px; }
-      .nom-frame h2 { text-align: center; margin: 0 0 10px; }
-      .nom-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 20px; }
-      .nom-form { position: relative; z-index: 1; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-      .nom-open { text-align: center; margin: 16px 0 4px; position: relative; z-index: 1; }
-    </style>
-    <div class="wrap">
-      <div class="nom-frame">
-        <p class="nom-stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
-        <p class="nom-eyebrow">End of Year Special</p>
-        <h2>Clubhouse End-of-Year Nominations</h2>
-        <p class="nom-sub">It&rsquo;s time to honor the best of the year in the room. Cast your nominations below &mdash; the voices, moments and members that made Trump House what it was this year.</p>
-        <div class="nom-form">
-          <iframe width="100%" height="720" src="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__rdoBntUOUw3WU8wNlVSWjg2TUVFNDdGTFBYWjEySi4u&amp;embed=true&amp;utm_source=clubhouse&amp;route=shorturl" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen title="Clubhouse End-of-Year Nominations form"></iframe>
-        </div>
-        <p class="nom-open"><a class="read-link" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__rdoBntUOUw3WU8wNlVSWjg2TUVFNDdGTFBYWjEySi4u" target="_blank" rel="noopener noreferrer">Form not loading? Open it in a new tab &#8594;</a></p>
-        <p class="nom-stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="section" id="stories">
     <div class="wrap">
