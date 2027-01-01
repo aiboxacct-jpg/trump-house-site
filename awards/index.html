@@ -145,6 +145,8 @@
       .opt .tally .pct { color: var(--muted); margin-left: 5px; }
       .opt.winner .tally .pct { color: var(--gold); }
       .opt .crown { color: var(--gold-bright); font-size: 0.85em; margin-left: 4px; }
+      .laurel { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .laurel img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 8px; background: #000; }
 
       .empty {
         display: none; text-align: center; color: var(--muted);
@@ -280,6 +282,42 @@
         document.getElementById("winners").innerHTML = html;
       }
 
+      // Winner laurel graphics, one per category — published as-is.
+      var LAURELS = {
+        1: ["01-best-scammer.jpg", "Winner — Best Scammer in Trump House: Peter, 2026"],
+        2: ["02-best-preacher.jpg", "Winner — Best Preacher in Trump House: Mr. Edward, 2026"],
+        3: ["03-best-room-killer.jpg", "Winner — Best Room Killer in Trump House: Mr. Edward, 2026"],
+        4: ["04-best-room-reviver.jpg", "Winner — Best Room Reviver in Trump House: Pepe, 2026"],
+        5: ["05-best-crash-out.jpg", "Winner — Best Crash Out in Trump House: Brad, 2026"],
+        6: ["06-best-interrupter.jpg", "Winner — Best Interrupter in Trump House: El Normo, 2026"],
+        7: ["07-best-squabbling-duo.jpg", "Winner — Best Squabbling Duo in Trump House: Brad vs All, 2026"],
+        8: ["08-best-chat-warrior.jpg", "Winner — Best Chat Warrior in Trump House: Bad Jew, 2026"],
+        9: ["09-best-subject-expert.jpg", "Winner — Best Subject Expert in Trump House: Brad, 2026"],
+        10: ["10-most-annoying-canuck.jpg", "Winner — Most Annoying Canuck in Trump House: Jarl, 2026"],
+        11: ["11-biggest-troll.jpg", "Winner — Biggest Troll in Trump House: Concrete, 2026"],
+        12: ["12-biggest-creep.jpg", "Winner — Biggest Creep in Trump House: Resistance, 2026"],
+        13: ["13-best-impersonator.jpg", "Winner — Best Impersonator in Trump House: Pepe, 2026"],
+        14: ["14-most-topic-goalie.jpg", "Winner — Most Topic Goalie in Trump House: Brad, 2026"],
+        15: ["15-favorite-liberal.jpg", "Winner — Favorite Liberal in Trump House: Moose, 2026"],
+        16: ["16-most-annoying-liberal.jpg", "Winner — Most Annoying Liberal in Trump House: JayJay, 2026"],
+        17: ["17-best-moderator.jpg", "Winner — Best Moderator in Trump House: Serendipity, 2026"],
+        18: ["18-worst-moderator.jpg", "Winner — Worst Moderator in Trump House: Mr. Edward, 2026"],
+        19: ["19-best-breakthrough-moderator.jpg", "Winner — Best Breakthrough Moderator in Trump House: Wallace, 2026"],
+        20: ["20-best-content-creator.jpg", "Winner — Best Content Creator in Trump House: Matt Cool, 2026"],
+        21: ["21-worst-drunk.jpg", "Winner — Worst Drunk in Trump House: Riri, 2026"],
+        22: ["22-messiest-foreigner.jpg", "Winner — Messiest Foreigner in Trump House: Achiek, 2026"],
+        23: ["23-most-likely-to-be-gud.jpg", "Winner — Most Likely To Be Gu'd in Trump House: Resistance, 2026"],
+        24: ["24-biggest-tds-survivor.jpg", "Winner — Biggest TDS Survivor in Trump House: Jarl, 2026"],
+        25: ["25-best-big-mic.jpg", "Winner — Best Big Mic in Trump House: Jazzy, 2026"],
+        26: ["26-best-topic.jpg", "Winner — Best Topic in Trump House: Lindsey Clancy, 2026"],
+        27: ["27-worst-topic.jpg", "Winner — Worst Topic in Trump House: Race & Reparations, 2026"],
+        28: ["28-most-likely-to-be-mayor-of-chicago.jpg", "Winner — Most Likely To Be Mayor Of Chicago in Trump House: Serendipity, 2026"],
+        29: ["29-biggest-coon.jpg", "Winner — Biggest Coon in Trump House: King Koon, 2026"],
+        30: ["30-best-white-trash.jpg", "Winner — Best White Trash in Trump House: Stepi, 2026"],
+        31: ["31-biggest-shock.jpg", "Winner — Biggest Shock in Trump House: Stepi Is Black, 2026"],
+        32: ["32-song-remix.jpg", "Winner — Song Remix in Trump House: Welcome To The Jungle, 2026"]
+      };
+
       function cardHTML(cat) {
         var max = 0;
         cat.options.forEach(function (o) { if (o[1] !== null && o[1] > max) max = o[1]; });
@@ -290,7 +328,8 @@
           var tally = o[1] === null ? '<span style="color:var(--faint)">count cut off</span>' : "<b>" + o[1] + '</b><span class="pct">' + o[2] + "%</span>";
           return '<li class="opt' + (isWin ? " winner" : "") + '"><span class="name">' + esc(o[0]) + (isWin ? '<span class="crown" aria-label="winner">★</span>' : "") + '</span><span class="track"><span class="fill" style="width:' + width + '%"></span></span><span class="tally">' + tally + "</span></li>";
         }).join("");
-        return '<article class="card" data-n="' + cat.n + '"><div class="head"><span class="num">' + cat.n + '</span><h3>' + esc(cat.title) + '</h3></div><p class="meta">' + cat.total + " votes · " + cat.options.length + " options</p>" + '<ul class="opts">' + rows + "</ul></article>";
+        var laurel = LAURELS[cat.n] ? '<div class="laurel"><img loading="lazy" src="laurels/' + LAURELS[cat.n][0] + '" alt="' + esc(LAURELS[cat.n][1]) + '"></div>' : "";
+        return '<article class="card" data-n="' + cat.n + '"><div class="head"><span class="num">' + cat.n + '</span><h3>' + esc(cat.title) + '</h3></div><p class="meta">' + cat.total + " votes · " + cat.options.length + " options</p>" + '<ul class="opts">' + rows + "</ul>" + laurel + "</article>";
       }
 
       function renderGrid() {
