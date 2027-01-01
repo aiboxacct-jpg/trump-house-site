@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>2027 Awards Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #0e0c09;
+        --bg-2: #14110c;
+        --panel: #1b1712;
+        --panel-2: #221d15;
+        --line: #3a3222;
+        --ink: #f3ead8;
+        --muted: #b8ab90;
+        --faint: #8a7f68;
+        --gold: #e3ac1e;
+        --gold-bright: #f5c542;
+        --gold-soft: #6b5518;
+        --red: #c02b20;
+        --red-deep: #7e1a12;
+        --bar-rest: #57503f;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 480px at 85% -120px, rgba(192, 43, 32, 0.16), transparent 60%),
+          radial-gradient(900px 420px at -10% -80px, rgba(227, 172, 30, 0.10), transparent 55%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.45;
+      }
+      .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      /* ---------- Header ---------- */
+      .masthead { border-bottom: 3px solid var(--gold); padding-bottom: 18px; margin-bottom: 22px; }
+      .masthead .kicker {
+        font-family: "Oswald", sans-serif; font-weight: 600; letter-spacing: 0.22em;
+        text-transform: uppercase; font-size: 0.78rem; color: var(--red);
+        margin: 0 0 6px;
+      }
+      .masthead .kicker::before { content: "★ "; color: var(--gold); }
+      h1 {
+        font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.02; margin: 0; letter-spacing: 0.01em;
+      }
+      h1 .gold { color: var(--gold-bright); }
+      .masthead p.sub { margin: 10px 0 0; color: var(--muted); font-size: 1.02rem; max-width: 62ch; }
+
+      /* ---------- Stat tiles ---------- */
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 30px; }
+      .stat {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-top: 4px solid var(--gold);
+        border-radius: 10px; padding: 16px 16px 14px;
+      }
+      .stat.red { border-top-color: var(--red); }
+      .stat .label {
+        font-family: "Oswald", sans-serif; font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); margin: 0 0 6px;
+      }
+      .stat .big {
+        font-family: "Oswald", sans-serif; font-weight: 700; font-size: 2.15rem;
+        line-height: 1; color: var(--gold-bright); margin: 0;
+      }
+      .stat.red .big { color: #ff6a5e; }
+      .stat .detail { margin: 7px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+      /* ---------- Section headings ---------- */
+      h2 {
+        font-family: "Oswald", sans-serif; font-weight: 600; text-transform: uppercase;
+        letter-spacing: 0.06em; font-size: 1.35rem; margin: 0 0 14px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      h2::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
+      section { margin-bottom: 34px; }
+
+      /* ---------- Winners at a glance ---------- */
+      .winners {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px;
+      }
+      .winners li {
+        display: flex; gap: 10px; align-items: baseline; padding: 8px 10px;
+        background: var(--bg-2); border: 1px solid #29241a; border-radius: 8px;
+      }
+      .winners .num {
+        font-family: "Oswald", sans-serif; font-weight: 600; color: var(--red);
+        font-size: 0.85rem; min-width: 1.7em; text-align: right;
+      }
+      .winners .cat { color: var(--muted); font-size: 0.88rem; display: block; line-height: 1.25; }
+      .winners .who { font-weight: 700; color: var(--gold-bright); font-size: 1rem; line-height: 1.25; }
+      .winners .who .tally { color: var(--muted); font-weight: 500; font-size: 0.85rem; white-space: nowrap; }
+
+      /* ---------- Search ---------- */
+      .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+      .search { flex: 1 1 260px; position: relative; }
+      .search input {
+        width: 100%; padding: 10px 14px 10px 40px; border-radius: 9px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+        font: inherit; font-size: 1rem; min-height: 2.75rem;
+      }
+      .search input::placeholder { color: var(--faint); }
+      .search input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+      .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--faint); }
+      .count { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+      .count strong { color: var(--ink); }
+
+      /* ---------- Category cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+      .card {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 12px;
+        display: flex; flex-direction: column;
+      }
+      .card .head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 4px; }
+      .card .num {
+        font-family: "Oswald", sans-serif; font-weight: 700; font-size: 0.95rem;
+        background: var(--red); color: #fff; border-radius: 6px;
+        padding: 3px 8px; line-height: 1.25; flex: none; margin-top: 1px;
+      }
+      .card h3 { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 1.13rem; line-height: 1.2; margin: 0; }
+      .card .meta { color: var(--faint); font-size: 0.86rem; margin: 2px 0 12px 0; }
+      .opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+      .opt { display: grid; grid-template-columns: minmax(86px, 34%) 1fr auto; gap: 10px; align-items: center; }
+      .opt .name { font-size: 0.94rem; overflow-wrap: break-word; }
+      .opt.winner .name { font-weight: 700; color: var(--gold-bright); }
+      .opt .track { background: #0d0b08; border-radius: 5px; height: 15px; overflow: hidden; }
+      .opt .fill { height: 100%; border-radius: 5px; background: var(--bar-rest); min-width: 3px; }
+      .opt.winner .fill { background: linear-gradient(90deg, var(--gold-soft), var(--gold) 55%, var(--gold-bright)); }
+      .opt .tally { font-variant-numeric: tabular-nums; font-size: 0.92rem; white-space: nowrap; }
+      .opt .tally b { font-size: 1rem; }
+      .opt .tally .pct { color: var(--muted); margin-left: 5px; }
+      .opt.winner .tally .pct { color: var(--gold); }
+      .opt .crown { color: var(--gold-bright); font-size: 0.85em; margin-left: 4px; }
+
+      .empty {
+        display: none; text-align: center; color: var(--muted);
+        border: 1px dashed var(--line); border-radius: 12px; padding: 34px 16px; font-size: 1rem;
+      }
+      .empty.show { display: block; }
+      footer { color: var(--faint); font-size: 0.85rem; border-top: 1px solid #29241a; padding-top: 14px; }
+
+      @media (max-width: 900px) {
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .winners { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 560px) {
+        .wrap { padding: 20px 12px 48px; }
+        .winners { grid-template-columns: 1fr; }
+        .grid { grid-template-columns: 1fr; }
+        .stat .big { font-size: 1.8rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="kicker">Trump House · Clubhouse</p>
+        <h1>2027 <span class="gold">Awards</span> Results</h1>
+        <p class="sub">The room has spoken. Results from the Trump House year-end awards poll, transcribed from the results screenshots — all 32 categories complete, winners in gold.</p>
+      </header>
+
+      <div class="stats" role="group" aria-label="Poll totals">
+        <div class="stat">
+          <p class="label">Responses</p>
+          <p class="big">80</p>
+          <p class="detail">form submissions</p>
+        </div>
+        <div class="stat">
+          <p class="label">Categories</p>
+          <p class="big">32</p>
+          <p class="detail">categories voted on</p>
+        </div>
+        <div class="stat red">
+          <p class="label">Most Decisive</p>
+          <p class="big">87%</p>
+          <p class="detail">Mr. Edward — Preacher of the year</p>
+        </div>
+        <div class="stat red">
+          <p class="label">Closest Race</p>
+          <p class="big" style="font-size:1.55rem; line-height:1.15;">Pepe vs Jazzy</p>
+          <p class="detail">Best Room reviver of the year (21 to 20)</p>
+        </div>
+      </div>
+
+      <section aria-labelledby="winners-h">
+        <h2 id="winners-h">Winners at a Glance</h2>
+        <ul class="winners" id="winners"></ul>
+      </section>
+
+      <section aria-labelledby="all-h">
+        <h2 id="all-h">All Categories</h2>
+        <div class="toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input id="q" type="search" placeholder="Search a category or a name — try “Pepe” or “moderator”" aria-label="Search categories by title or name" />
+          </div>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty">No categories match that search. Try a different name or category.</p>
+      </section>
+
+      <footer>Results transcribed from the “2027 Awards” Microsoft Forms poll results. Percentages are as reported by the form and may not add to exactly 100% due to rounding.</footer>
+    </div>
+
+    <script>
+      // Full results transcribed from the poll screenshots — all 32 categories.
+      var CATEGORIES = [
+        { n: 1, title: "Best Clubhouse Scammer of the year?", total: 76, options: [["Peter", 45, 59], ["Kitover", 31, 41]] },
+        { n: 2, title: "Preacher of the year?", total: 78, options: [["Mr. Edward", 68, 87], ["Marshall", 8, 10], ["Peter", 2, 3]] },
+        { n: 3, title: "Room killer of the year?", total: 77, options: [["Mr. Edward", 25, 32], ["Pepe", 15, 19], ["El Normo", 14, 18], ["Kitover", 8, 10], ["Monika", 8, 10], ["Jazzy", 4, 5], ["Marshall", 3, 4]] },
+        { n: 4, title: "Best Room reviver of the year?", total: 79, options: [["Pepe", 21, 27], ["Jazzy", 20, 25], ["Beaver", 18, 23], ["Adams", 13, 16], ["Florida Man", 7, 9]] },
+        { n: 5, title: "Best crash out artist of the year", total: 79, options: [["Milan", 29, 37], ["Jazzy", 18, 23], ["Adamz", 11, 14], ["Pepe", 7, 9], ["JayJay", 6, 8], ["Concrete", 5, 6], ["Resistance", 3, 4]] },
+        { n: 6, title: "Persistent Stage Interruptor", total: 79, options: [["El Normo", 33, 42], ["Megan", 14, 18], ["Abbi", 7, 9], ["Monika", 7, 9], ["Jazzy", 6, 8], ["Milan", 3, 4], ["Rachel", 3, 4], ["Rico", 3, 4], ["Rob", 3, 4]] },
+        { n: 7, title: "Most entertaining squabbling duo?", total: 79, options: [["Brad and everybody", 32, 41], ["BB and Peter", 16, 20], ["Brad and Megan", 11, 14], ["Brad and Pepe", 10, 13], ["Brad and Sig", 6, 8], ["Megan and Mr. Edward", 4, 5]] },
+        { n: 8, title: "Best chat warrior", total: 76, options: [["BadJew", 19, 25], ["Stinni", 13, 17], ["Bunny", 11, 14], ["Darren", 10, 13], ["Harry", 8, 11], ["Mike", 8, 11], ["We'll See", 4, 5], ["Chloe", 3, 4]] },
+        { n: 9, title: "Best subject matter expert of the year?", total: 79, options: [["Brad", 26, 33], ["Marshall", 19, 24], ["Andre", 17, 22], ["Monika", 10, 13], ["BeeMa", 7, 9]] },
+        { n: 10, title: "Most annoying Canadian of the year?", total: 78, options: [["Jarl", 53, 68], ["Matthew the Perfumer", 16, 21], ["Cyberpunk", 7, 9], ["Agent Malone", 2, 3]] },
+        { n: 11, title: "Biggest Troll of the year", total: 77, options: [["Concrete", 19, 25], ["Labubu", 15, 19], ["Riri", 13, 17], ["Kitover", 12, 16], ["El Normo", 8, 10], ["Jarl", 4, 5], ["Highly (nowayjose)", 3, 4], ["Pepe", 3, 4]] },
+        { n: 12, title: "Biggest Creep on Clubhouse?", total: 69, options: [["Resistance", 37, 54], ["Dr. J", 17, 25], ["Father Drew", 13, 19], ["Sydney", 2, 3]] },
+        { n: 13, title: "Best impersonator?", total: 76, options: [["Pepe", 26, 34], ["Rob", 23, 30], ["Moose", 15, 20], ["Beaver", 12, 16]] },
+        { n: 14, title: "Best topic goalie?", total: 77, options: [["Brad", 27, 35], ["Joe Hero", 26, 34], ["Jazzy", 24, 31]] },
+        { n: 15, title: "Favorite liberal of the year?", total: 77, options: [["Moose", 37, 48], ["Othello", 14, 18], ["Jane", 13, 17], ["Rob", 9, 12], ["Marcus", 4, 5]] },
+        { n: 16, title: "Most annoying liberal of the year?", total: 78, options: [["JayJay", 25, 32], ["Jarl", 11, 14], ["Marshall", 9, 12], ["Someone", 8, 10], ["BAN", 7, 9], ["C", 7, 9], ["Ben (Jamaican)", 5, 6], ["Ten", 4, 5], ["Othello", 2, 3]] },
+        { n: 17, title: "Best Moderator?", total: 77, options: [["Serendipity", 18, 23], ["Matt Cool", 15, 19], ["Himothy", 12, 16], ["Beaver", 11, 14], ["Sig", 11, 14], ["Mr. Edward", 4, 5], ["BeeMa", 2, 3], ["Wallace", 2, 3], ["BB", 1, 1], ["Moose", 1, 1]] },
+        { n: 18, title: "Worst Moderator", total: 77, options: [["Mr. Edward", 30, 39], ["Peter", 13, 17], ["Serendipity", 7, 9], ["BB", 6, 8], ["BeeMa", 6, 8], ["Himothy", 5, 6], ["Matt Cool", 3, 4], ["Rachel", 3, 4], ["Beaver", 2, 3], ["Mon", 2, 3]] },
+        { n: 19, title: "Best Breakthrough moderator?", total: 77, options: [["Wallace", 29, 38], ["Moose", 25, 32], ["BB", 11, 14], ["Rachel", 9, 12], ["Peter", 3, 4]] },
+        { n: 20, title: "Best content creator?", total: 77, options: [["Matt Cool", 27, 35], ["Darren", 16, 21], ["Beaver", 14, 18], ["Mr. Edward", 12, 16], ["BeeMa", 8, 10]] },
+        { n: 21, title: "Don't drink and Clubhouse — who does it worst?", total: 75, options: [["Riri", 42, 56], ["Doc", 18, 24], ["David Bobadilla", 14, 19], ["Ivi", 1, 1]] },
+        { n: 22, title: "Our messiest foreigner of the year?", total: 78, options: [["Achiek", 27, 35], ["BB", 16, 21], ["Peter", 16, 21], ["Ten", 10, 13], ["Odion", 9, 12]] },
+        { n: 23, title: "Most likely to be dropped to the gu?", total: 77, options: [["Resistance", 24, 31], ["El Normo", 17, 22], ["Concrete", 16, 21], ["Kitover", 9, 12], ["Riri", 6, 8], ["Stupid Bozo", 3, 4], ["Highly (nowayjose)", 2, 3]] },
+        { n: 24, title: "Biggest TDS Survivor?", total: 75, options: [["Jarl", 32, 43], ["Synchronous (Victoria)", 22, 29], ["Othello", 11, 15], ["Ben (Jamaican)", 10, 13]] },
+        { n: 25, title: "Best Big Mic?", total: 76, options: [["Jazzy", 36, 47], ["Adamz", 30, 39], ["Pepe", 8, 11], ["Concrete", 2, 3]] },
+        { n: 26, title: "Best topic?", total: 76, options: [["Lindsey Clancey", 26, 34], ["Black Inventions", 8, 11], ["Race and reparations", 8, 11], ["Carmelo Anthony", 7, 9], ["Israel/Palestine", 6, 8], ["Epstein Files", 5, 7], ["Cornell 7", 4, 5], ["IQ", 4, 5], ["Iran", 4, 5], ["Midterms", 4, 5]] },
+        { n: 27, title: "Worst topic?", total: 76, options: [["Race and reparations", 28, 37], ["IQ", 13, 17], ["Lindsey Clancey", 8, 11], ["Israel/Palestine", 7, 9], ["Black Inventions", 5, 7], ["Iran", 5, 7], ["Midterms", 3, 4], ["Cornell 7", 2, 3], ["Epstein Files", 2, 3], ["Nolan Wells", 2, 3], ["Carmello Anthony", 1, 1]] },
+        { n: 28, title: "Most likely to win Mayor of Chicago?", total: 77, options: [["Serendipity", 21, 27], ["Timothy", 17, 22], ["Beaver", 14, 18], ["BeeMa", 14, 18], ["Matt", 11, 14]] },
+        { n: 29, title: "Biggest coon?", total: 76, options: [["KingKoon", 24, 32], ["Mr. Edward", 23, 30], ["Anthony", 15, 20], ["Sig", 8, 11], ["Adamz", 5, 7], ["DaMovie", 1, 1]] },
+        { n: 30, title: "\"Best\" white trash?", total: 77, options: [["Stepi", 22, 29], ["C", 18, 23], ["Doc", 18, 23], ["Mountain", 15, 19], ["Judy", 2, 3], ["Matt Liberty", 2, 3]] },
+        { n: 31, title: "Biggest shock of the year?", total: 76, options: [["Stepi is black", 48, 63], ["Himothy's brother is governor", 28, 37]] },
+        { n: 32, title: "Best Trump House Song Remix?", total: 71, options: [["Welcome to the Jungle", 20, 28], ["Crazy", 13, 18], ["Here I Go", 12, 17], ["TKO", 12, 17], ["Cherish", 10, 14], ["Patience", 4, 6]] }
+      ];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function winnerOf(cat) {
+        var best = null;
+        cat.options.forEach(function (o) {
+          if (o[1] !== null && (best === null || o[1] > best[1])) best = o;
+        });
+        return best;
+      }
+
+      function renderWinners() {
+        var html = "";
+        CATEGORIES.forEach(function (cat) {
+          var w = winnerOf(cat);
+          var who = w
+            ? esc(w[0]) + ' <span class="tally">' + w[1] + " votes · " + w[2] + "%</span>"
+            : '<span style="color:var(--muted)">Counts not visible in screenshot</span>';
+          html += '<li data-n="' + cat.n + '"><span class="num">' + cat.n + '</span><span><span class="who">' + who + '</span><span class="cat">' + esc(cat.title) + "</span></span></li>";
+        });
+        document.getElementById("winners").innerHTML = html;
+      }
+
+      function cardHTML(cat) {
+        var max = 0;
+        cat.options.forEach(function (o) { if (o[1] !== null && o[1] > max) max = o[1]; });
+        var win = winnerOf(cat);
+        var rows = cat.options.map(function (o) {
+          var isWin = win && o === win;
+          var width = o[1] === null || max === 0 ? 0 : Math.max(2, Math.round((o[1] / max) * 100));
+          var tally = o[1] === null ? '<span style="color:var(--faint)">count cut off</span>' : "<b>" + o[1] + '</b><span class="pct">' + o[2] + "%</span>";
+          return '<li class="opt' + (isWin ? " winner" : "") + '"><span class="name">' + esc(o[0]) + (isWin ? '<span class="crown" aria-label="winner">★</span>' : "") + '</span><span class="track"><span class="fill" style="width:' + width + '%"></span></span><span class="tally">' + tally + "</span></li>";
+        }).join("");
+        return '<article class="card" data-n="' + cat.n + '"><div class="head"><span class="num">' + cat.n + '</span><h3>' + esc(cat.title) + '</h3></div><p class="meta">' + cat.total + " votes · " + cat.options.length + " options</p>" + '<ul class="opts">' + rows + "</ul></article>";
+      }
+
+      function renderGrid() {
+        var html = "";
+        CATEGORIES.forEach(function (cat) {
+          html += cardHTML(cat);
+        });
+        document.getElementById("grid").innerHTML = html;
+      }
+
+      function matches(cat, q) {
+        if (!q) return true;
+        if (cat.title.toLowerCase().indexOf(q) !== -1) return true;
+        return cat.options.some(function (o) { return o[0].toLowerCase().indexOf(q) !== -1; });
+      }
+
+      function applyFilter() {
+        var q = document.getElementById("q").value.trim().toLowerCase();
+        var shown = 0;
+        CATEGORIES.forEach(function (cat) {
+          var ok = matches(cat, q);
+          if (ok) shown++;
+          var card = document.querySelector('.card[data-n="' + cat.n + '"]');
+          if (card) card.style.display = ok ? "" : "none";
+          var li = document.querySelector('.winners li[data-n="' + cat.n + '"]');
+          if (li) li.style.display = ok ? "" : "none";
+        });
+        document.getElementById("empty").classList.toggle("show", shown === 0);
+        document.getElementById("count").innerHTML = "Showing <strong>" + shown + "</strong> of " + CATEGORIES.length + " categories";
+      }
+
+      renderWinners();
+      renderGrid();
+      document.getElementById("q").addEventListener("input", applyFilter);
+      applyFilter();
+    </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    (function () {
+      var analyticsScript = document.createElement("script");
+      analyticsScript.defer = true;
+      analyticsScript.src = "/_vercel/insights/script.js";
+      document.head.appendChild(analyticsScript);
+    }());
+  </script>
+</body>
+</html>
