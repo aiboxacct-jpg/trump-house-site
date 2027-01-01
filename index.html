@@ -554,6 +554,465 @@
 </div>
 
 <main>
+  <section class="section" id="awards">
+    <style>
+      .awards-frame { border: 2px solid #c9a227; outline: 1px solid #c9a227; outline-offset: 5px; background: linear-gradient(180deg, #fffdf4, #fdf6dd); border-radius: 14px; padding: 30px 26px 26px; text-align: center; }
+      .awards-stars { color: #c9a227; letter-spacing: .5em; font-size: 15px; margin: 0 0 8px; }
+      .awards-eyebrow { color: #8a6d1c; font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 8px; }
+      .awards-frame h2 { color: #7a5c10; margin: 0 0 10px; }
+      .awards-intro { color: #5c4a12; max-width: 640px; margin: 0 auto 6px; }
+      .awards-totals { color: #8a6d1c; font-size: 13.5px; font-weight: 600; max-width: 700px; margin: 0 auto 22px; }
+      .awards-sub { color: #7a5c10; font-size: 19px; margin: 22px 0 12px; text-align: left; }
+      .glance-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; text-align: left; }
+      .glance-list li { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px dotted #d8c47a; padding: 5px 0; font-size: 14.5px; }
+      .glance-cat { color: #5c4a12; flex: 1; }
+      .glance-win { font-weight: 700; color: #7a5c10; white-space: nowrap; }
+      .glance-num { color: #8a6d1c; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; text-align: left; }
+      .award-cat h4 { margin: 0 0 2px; font-size: 15.5px; color: #42350a; }
+      .award-total { margin: 0 0 8px; font-size: 12.5px; color: #8a6d1c; font-weight: 600; letter-spacing: .04em; }
+      .award-rows { list-style: none; margin: 0; padding: 0; }
+      .award-rows li { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 14px; color: #4a3d0e; }
+      .award-rows li.win { font-weight: 700; color: #7a5c10; }
+      .award-name { flex: 0 0 38%; }
+      .award-bar { flex: 1; height: 8px; background: #efe3b3; border-radius: 4px; overflow: hidden; }
+      .award-bar i { display: block; height: 100%; background: #c9a227; border-radius: 4px; }
+      .award-rows li.win .award-bar i { background: #a8841a; }
+      .award-votes { flex: 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .awards-foot { margin: 24px auto 0; font-size: 12.5px; color: #8a6d1c; max-width: 640px; }
+      @media (max-width: 760px) { .glance-list, .awards-grid { grid-template-columns: 1fr; } .awards-frame { padding: 22px 16px 20px; } }
+    </style>
+    <div class="wrap">
+      <div class="awards-frame">
+        <p class="awards-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+        <p class="awards-eyebrow">End of Year Special</p>
+        <h2>2027 Awards Results</h2>
+        <p class="awards-intro">The room has spoken. Results from the Trump House year-end awards poll — all 32 categories.</p>
+        <p class="awards-totals">80 responses &middot; 32 categories &middot; Most decisive: Mr. Edward, Preacher of the year, 87% &middot; Closest race: Pepe edged Jazzy 21–20 for Best Room reviver of the year.</p>
+        <h3 class="awards-sub">Winners at a Glance</h3>
+        <ul class="glance-list">
+          <li><span class="glance-cat">1. Best Clubhouse Scammer of the year?</span> <span class="glance-win">Peter</span> <span class="glance-num">45 &middot; 59%</span></li>
+          <li><span class="glance-cat">2. Preacher of the year?</span> <span class="glance-win">Mr. Edward</span> <span class="glance-num">68 &middot; 87%</span></li>
+          <li><span class="glance-cat">3. Room killer of the year?</span> <span class="glance-win">Mr. Edward</span> <span class="glance-num">25 &middot; 32%</span></li>
+          <li><span class="glance-cat">4. Best Room reviver of the year?</span> <span class="glance-win">Pepe</span> <span class="glance-num">21 &middot; 27%</span></li>
+          <li><span class="glance-cat">5. Best crash out artist of the year</span> <span class="glance-win">Milan</span> <span class="glance-num">29 &middot; 37%</span></li>
+          <li><span class="glance-cat">6. Persistent Stage Interruptor</span> <span class="glance-win">El Normo</span> <span class="glance-num">33 &middot; 42%</span></li>
+          <li><span class="glance-cat">7. Most entertaining squabbling duo?</span> <span class="glance-win">Brad and everybody</span> <span class="glance-num">32 &middot; 41%</span></li>
+          <li><span class="glance-cat">8. Best chat warrior</span> <span class="glance-win">BadJew</span> <span class="glance-num">19 &middot; 25%</span></li>
+          <li><span class="glance-cat">9. Best subject matter expert of the year?</span> <span class="glance-win">Brad</span> <span class="glance-num">26 &middot; 33%</span></li>
+          <li><span class="glance-cat">10. Most annoying Canadian of the year?</span> <span class="glance-win">Jarl</span> <span class="glance-num">53 &middot; 68%</span></li>
+          <li><span class="glance-cat">11. Biggest Troll of the year</span> <span class="glance-win">Concrete</span> <span class="glance-num">19 &middot; 25%</span></li>
+          <li><span class="glance-cat">12. Biggest Creep on Clubhouse?</span> <span class="glance-win">Resistance</span> <span class="glance-num">37 &middot; 54%</span></li>
+          <li><span class="glance-cat">13. Best impersonator?</span> <span class="glance-win">Pepe</span> <span class="glance-num">26 &middot; 34%</span></li>
+          <li><span class="glance-cat">14. Best topic goalie?</span> <span class="glance-win">Brad</span> <span class="glance-num">27 &middot; 35%</span></li>
+          <li><span class="glance-cat">15. Favorite liberal of the year?</span> <span class="glance-win">Moose</span> <span class="glance-num">37 &middot; 48%</span></li>
+          <li><span class="glance-cat">16. Most annoying liberal of the year?</span> <span class="glance-win">JayJay</span> <span class="glance-num">25 &middot; 32%</span></li>
+          <li><span class="glance-cat">17. Best Moderator?</span> <span class="glance-win">Serendipity</span> <span class="glance-num">18 &middot; 23%</span></li>
+          <li><span class="glance-cat">18. Worst Moderator</span> <span class="glance-win">Mr. Edward</span> <span class="glance-num">30 &middot; 39%</span></li>
+          <li><span class="glance-cat">19. Best Breakthrough moderator?</span> <span class="glance-win">Wallace</span> <span class="glance-num">29 &middot; 38%</span></li>
+          <li><span class="glance-cat">20. Best content creator?</span> <span class="glance-win">Matt Cool</span> <span class="glance-num">27 &middot; 35%</span></li>
+          <li><span class="glance-cat">21. Don't drink and Clubhouse — who does it worst?</span> <span class="glance-win">Riri</span> <span class="glance-num">42 &middot; 56%</span></li>
+          <li><span class="glance-cat">22. Our messiest foreigner of the year?</span> <span class="glance-win">Achiek</span> <span class="glance-num">27 &middot; 35%</span></li>
+          <li><span class="glance-cat">23. Most likely to be dropped to the gu?</span> <span class="glance-win">Resistance</span> <span class="glance-num">24 &middot; 31%</span></li>
+          <li><span class="glance-cat">24. Biggest TDS Survivor?</span> <span class="glance-win">Jarl</span> <span class="glance-num">32 &middot; 43%</span></li>
+          <li><span class="glance-cat">25. Best Big Mic?</span> <span class="glance-win">Jazzy</span> <span class="glance-num">36 &middot; 47%</span></li>
+          <li><span class="glance-cat">26. Best topic?</span> <span class="glance-win">Lindsey Clancey</span> <span class="glance-num">26 &middot; 34%</span></li>
+          <li><span class="glance-cat">27. Worst topic?</span> <span class="glance-win">Race and reparations</span> <span class="glance-num">28 &middot; 37%</span></li>
+          <li><span class="glance-cat">28. Most likely to win Mayor of Chicago?</span> <span class="glance-win">Serendipity</span> <span class="glance-num">21 &middot; 27%</span></li>
+          <li><span class="glance-cat">29. Biggest coon?</span> <span class="glance-win">KingKoon</span> <span class="glance-num">24 &middot; 32%</span></li>
+          <li><span class="glance-cat">30. "Best" white trash?</span> <span class="glance-win">Stepi</span> <span class="glance-num">22 &middot; 29%</span></li>
+          <li><span class="glance-cat">31. Biggest shock of the year?</span> <span class="glance-win">Stepi is black</span> <span class="glance-num">48 &middot; 63%</span></li>
+          <li><span class="glance-cat">32. Best Trump House Song Remix?</span> <span class="glance-win">Welcome to the Jungle</span> <span class="glance-num">20 &middot; 28%</span></li>
+        </ul>
+        <h3 class="awards-sub">Full Results</h3>
+        <div class="awards-grid">
+        <div class="award-cat">
+          <h4>1. Best Clubhouse Scammer of the year?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Peter</span><span class="award-bar"><i style="width:59%"></i></span><span class="award-votes">45 &middot; 59%</span></li>
+            <li><span class="award-name">Kitover</span><span class="award-bar"><i style="width:41%"></i></span><span class="award-votes">31 &middot; 41%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>2. Preacher of the year?</h4>
+          <p class="award-total">78 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Mr. Edward</span><span class="award-bar"><i style="width:87%"></i></span><span class="award-votes">68 &middot; 87%</span></li>
+            <li><span class="award-name">Marshall</span><span class="award-bar"><i style="width:10%"></i></span><span class="award-votes">8 &middot; 10%</span></li>
+            <li><span class="award-name">Peter</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>3. Room killer of the year?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Mr. Edward</span><span class="award-bar"><i style="width:32%"></i></span><span class="award-votes">25 &middot; 32%</span></li>
+            <li><span class="award-name">Pepe</span><span class="award-bar"><i style="width:19%"></i></span><span class="award-votes">15 &middot; 19%</span></li>
+            <li><span class="award-name">El Normo</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">14 &middot; 18%</span></li>
+            <li><span class="award-name">Kitover</span><span class="award-bar"><i style="width:10%"></i></span><span class="award-votes">8 &middot; 10%</span></li>
+            <li><span class="award-name">Monika</span><span class="award-bar"><i style="width:10%"></i></span><span class="award-votes">8 &middot; 10%</span></li>
+            <li><span class="award-name">Jazzy</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">Marshall</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>4. Best Room reviver of the year?</h4>
+          <p class="award-total">79 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Pepe</span><span class="award-bar"><i style="width:27%"></i></span><span class="award-votes">21 &middot; 27%</span></li>
+            <li><span class="award-name">Jazzy</span><span class="award-bar"><i style="width:25%"></i></span><span class="award-votes">20 &middot; 25%</span></li>
+            <li><span class="award-name">Beaver</span><span class="award-bar"><i style="width:23%"></i></span><span class="award-votes">18 &middot; 23%</span></li>
+            <li><span class="award-name">Adams</span><span class="award-bar"><i style="width:16%"></i></span><span class="award-votes">13 &middot; 16%</span></li>
+            <li><span class="award-name">Florida Man</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>5. Best crash out artist of the year</h4>
+          <p class="award-total">79 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Milan</span><span class="award-bar"><i style="width:37%"></i></span><span class="award-votes">29 &middot; 37%</span></li>
+            <li><span class="award-name">Jazzy</span><span class="award-bar"><i style="width:23%"></i></span><span class="award-votes">18 &middot; 23%</span></li>
+            <li><span class="award-name">Adamz</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Pepe</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">JayJay</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">Concrete</span><span class="award-bar"><i style="width:6%"></i></span><span class="award-votes">5 &middot; 6%</span></li>
+            <li><span class="award-name">Resistance</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>6. Persistent Stage Interruptor</h4>
+          <p class="award-total">79 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">El Normo</span><span class="award-bar"><i style="width:42%"></i></span><span class="award-votes">33 &middot; 42%</span></li>
+            <li><span class="award-name">Megan</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">14 &middot; 18%</span></li>
+            <li><span class="award-name">Abbi</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">Monika</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">Jazzy</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">Milan</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Rachel</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Rico</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Rob</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>7. Most entertaining squabbling duo?</h4>
+          <p class="award-total">79 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Brad and everybody</span><span class="award-bar"><i style="width:41%"></i></span><span class="award-votes">32 &middot; 41%</span></li>
+            <li><span class="award-name">BB and Peter</span><span class="award-bar"><i style="width:20%"></i></span><span class="award-votes">16 &middot; 20%</span></li>
+            <li><span class="award-name">Brad and Megan</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Brad and Pepe</span><span class="award-bar"><i style="width:13%"></i></span><span class="award-votes">10 &middot; 13%</span></li>
+            <li><span class="award-name">Brad and Sig</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">Megan and Mr. Edward</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>8. Best chat warrior</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">BadJew</span><span class="award-bar"><i style="width:25%"></i></span><span class="award-votes">19 &middot; 25%</span></li>
+            <li><span class="award-name">Stinni</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">13 &middot; 17%</span></li>
+            <li><span class="award-name">Bunny</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Darren</span><span class="award-bar"><i style="width:13%"></i></span><span class="award-votes">10 &middot; 13%</span></li>
+            <li><span class="award-name">Harry</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">Mike</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">We'll See</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">Chloe</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>9. Best subject matter expert of the year?</h4>
+          <p class="award-total">79 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Brad</span><span class="award-bar"><i style="width:33%"></i></span><span class="award-votes">26 &middot; 33%</span></li>
+            <li><span class="award-name">Marshall</span><span class="award-bar"><i style="width:24%"></i></span><span class="award-votes">19 &middot; 24%</span></li>
+            <li><span class="award-name">Andre</span><span class="award-bar"><i style="width:22%"></i></span><span class="award-votes">17 &middot; 22%</span></li>
+            <li><span class="award-name">Monika</span><span class="award-bar"><i style="width:13%"></i></span><span class="award-votes">10 &middot; 13%</span></li>
+            <li><span class="award-name">BeeMa</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>10. Most annoying Canadian of the year?</h4>
+          <p class="award-total">78 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Jarl</span><span class="award-bar"><i style="width:68%"></i></span><span class="award-votes">53 &middot; 68%</span></li>
+            <li><span class="award-name">Matthew the Perfumer</span><span class="award-bar"><i style="width:21%"></i></span><span class="award-votes">16 &middot; 21%</span></li>
+            <li><span class="award-name">Cyberpunk</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">Agent Malone</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>11. Biggest Troll of the year</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Concrete</span><span class="award-bar"><i style="width:25%"></i></span><span class="award-votes">19 &middot; 25%</span></li>
+            <li><span class="award-name">Labubu</span><span class="award-bar"><i style="width:19%"></i></span><span class="award-votes">15 &middot; 19%</span></li>
+            <li><span class="award-name">Riri</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">13 &middot; 17%</span></li>
+            <li><span class="award-name">Kitover</span><span class="award-bar"><i style="width:16%"></i></span><span class="award-votes">12 &middot; 16%</span></li>
+            <li><span class="award-name">El Normo</span><span class="award-bar"><i style="width:10%"></i></span><span class="award-votes">8 &middot; 10%</span></li>
+            <li><span class="award-name">Jarl</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">Highly (nowayjose)</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Pepe</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>12. Biggest Creep on Clubhouse?</h4>
+          <p class="award-total">69 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Resistance</span><span class="award-bar"><i style="width:54%"></i></span><span class="award-votes">37 &middot; 54%</span></li>
+            <li><span class="award-name">Dr. J</span><span class="award-bar"><i style="width:25%"></i></span><span class="award-votes">17 &middot; 25%</span></li>
+            <li><span class="award-name">Father Drew</span><span class="award-bar"><i style="width:19%"></i></span><span class="award-votes">13 &middot; 19%</span></li>
+            <li><span class="award-name">Sydney</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>13. Best impersonator?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Pepe</span><span class="award-bar"><i style="width:34%"></i></span><span class="award-votes">26 &middot; 34%</span></li>
+            <li><span class="award-name">Rob</span><span class="award-bar"><i style="width:30%"></i></span><span class="award-votes">23 &middot; 30%</span></li>
+            <li><span class="award-name">Moose</span><span class="award-bar"><i style="width:20%"></i></span><span class="award-votes">15 &middot; 20%</span></li>
+            <li><span class="award-name">Beaver</span><span class="award-bar"><i style="width:16%"></i></span><span class="award-votes">12 &middot; 16%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>14. Best topic goalie?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Brad</span><span class="award-bar"><i style="width:35%"></i></span><span class="award-votes">27 &middot; 35%</span></li>
+            <li><span class="award-name">Joe Hero</span><span class="award-bar"><i style="width:34%"></i></span><span class="award-votes">26 &middot; 34%</span></li>
+            <li><span class="award-name">Jazzy</span><span class="award-bar"><i style="width:31%"></i></span><span class="award-votes">24 &middot; 31%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>15. Favorite liberal of the year?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Moose</span><span class="award-bar"><i style="width:48%"></i></span><span class="award-votes">37 &middot; 48%</span></li>
+            <li><span class="award-name">Othello</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">14 &middot; 18%</span></li>
+            <li><span class="award-name">Jane</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">13 &middot; 17%</span></li>
+            <li><span class="award-name">Rob</span><span class="award-bar"><i style="width:12%"></i></span><span class="award-votes">9 &middot; 12%</span></li>
+            <li><span class="award-name">Marcus</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>16. Most annoying liberal of the year?</h4>
+          <p class="award-total">78 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">JayJay</span><span class="award-bar"><i style="width:32%"></i></span><span class="award-votes">25 &middot; 32%</span></li>
+            <li><span class="award-name">Jarl</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Marshall</span><span class="award-bar"><i style="width:12%"></i></span><span class="award-votes">9 &middot; 12%</span></li>
+            <li><span class="award-name">Someone</span><span class="award-bar"><i style="width:10%"></i></span><span class="award-votes">8 &middot; 10%</span></li>
+            <li><span class="award-name">BAN</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">C</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">Ben (Jamaican)</span><span class="award-bar"><i style="width:6%"></i></span><span class="award-votes">5 &middot; 6%</span></li>
+            <li><span class="award-name">Ten</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">Othello</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>17. Best Moderator?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Serendipity</span><span class="award-bar"><i style="width:23%"></i></span><span class="award-votes">18 &middot; 23%</span></li>
+            <li><span class="award-name">Matt Cool</span><span class="award-bar"><i style="width:19%"></i></span><span class="award-votes">15 &middot; 19%</span></li>
+            <li><span class="award-name">Himothy</span><span class="award-bar"><i style="width:16%"></i></span><span class="award-votes">12 &middot; 16%</span></li>
+            <li><span class="award-name">Beaver</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Sig</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Mr. Edward</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">BeeMa</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">Wallace</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">BB</span><span class="award-bar"><i style="width:1%"></i></span><span class="award-votes">1 &middot; 1%</span></li>
+            <li><span class="award-name">Moose</span><span class="award-bar"><i style="width:1%"></i></span><span class="award-votes">1 &middot; 1%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>18. Worst Moderator</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Mr. Edward</span><span class="award-bar"><i style="width:39%"></i></span><span class="award-votes">30 &middot; 39%</span></li>
+            <li><span class="award-name">Peter</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">13 &middot; 17%</span></li>
+            <li><span class="award-name">Serendipity</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">BB</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">BeeMa</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">Himothy</span><span class="award-bar"><i style="width:6%"></i></span><span class="award-votes">5 &middot; 6%</span></li>
+            <li><span class="award-name">Matt Cool</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Rachel</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Beaver</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">Mon</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>19. Best Breakthrough moderator?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Wallace</span><span class="award-bar"><i style="width:38%"></i></span><span class="award-votes">29 &middot; 38%</span></li>
+            <li><span class="award-name">Moose</span><span class="award-bar"><i style="width:32%"></i></span><span class="award-votes">25 &middot; 32%</span></li>
+            <li><span class="award-name">BB</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+            <li><span class="award-name">Rachel</span><span class="award-bar"><i style="width:12%"></i></span><span class="award-votes">9 &middot; 12%</span></li>
+            <li><span class="award-name">Peter</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>20. Best content creator?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Matt Cool</span><span class="award-bar"><i style="width:35%"></i></span><span class="award-votes">27 &middot; 35%</span></li>
+            <li><span class="award-name">Darren</span><span class="award-bar"><i style="width:21%"></i></span><span class="award-votes">16 &middot; 21%</span></li>
+            <li><span class="award-name">Beaver</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">14 &middot; 18%</span></li>
+            <li><span class="award-name">Mr. Edward</span><span class="award-bar"><i style="width:16%"></i></span><span class="award-votes">12 &middot; 16%</span></li>
+            <li><span class="award-name">BeeMa</span><span class="award-bar"><i style="width:10%"></i></span><span class="award-votes">8 &middot; 10%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>21. Don't drink and Clubhouse — who does it worst?</h4>
+          <p class="award-total">75 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Riri</span><span class="award-bar"><i style="width:56%"></i></span><span class="award-votes">42 &middot; 56%</span></li>
+            <li><span class="award-name">Doc</span><span class="award-bar"><i style="width:24%"></i></span><span class="award-votes">18 &middot; 24%</span></li>
+            <li><span class="award-name">David Bobadilla</span><span class="award-bar"><i style="width:19%"></i></span><span class="award-votes">14 &middot; 19%</span></li>
+            <li><span class="award-name">Ivi</span><span class="award-bar"><i style="width:1%"></i></span><span class="award-votes">1 &middot; 1%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>22. Our messiest foreigner of the year?</h4>
+          <p class="award-total">78 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Achiek</span><span class="award-bar"><i style="width:35%"></i></span><span class="award-votes">27 &middot; 35%</span></li>
+            <li><span class="award-name">BB</span><span class="award-bar"><i style="width:21%"></i></span><span class="award-votes">16 &middot; 21%</span></li>
+            <li><span class="award-name">Peter</span><span class="award-bar"><i style="width:21%"></i></span><span class="award-votes">16 &middot; 21%</span></li>
+            <li><span class="award-name">Ten</span><span class="award-bar"><i style="width:13%"></i></span><span class="award-votes">10 &middot; 13%</span></li>
+            <li><span class="award-name">Odion</span><span class="award-bar"><i style="width:12%"></i></span><span class="award-votes">9 &middot; 12%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>23. Most likely to be dropped to the gu?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Resistance</span><span class="award-bar"><i style="width:31%"></i></span><span class="award-votes">24 &middot; 31%</span></li>
+            <li><span class="award-name">El Normo</span><span class="award-bar"><i style="width:22%"></i></span><span class="award-votes">17 &middot; 22%</span></li>
+            <li><span class="award-name">Concrete</span><span class="award-bar"><i style="width:21%"></i></span><span class="award-votes">16 &middot; 21%</span></li>
+            <li><span class="award-name">Kitover</span><span class="award-bar"><i style="width:12%"></i></span><span class="award-votes">9 &middot; 12%</span></li>
+            <li><span class="award-name">Riri</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">Stupid Bozo</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Highly (nowayjose)</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>24. Biggest TDS Survivor?</h4>
+          <p class="award-total">75 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Jarl</span><span class="award-bar"><i style="width:43%"></i></span><span class="award-votes">32 &middot; 43%</span></li>
+            <li><span class="award-name">Synchronous (Victoria)</span><span class="award-bar"><i style="width:29%"></i></span><span class="award-votes">22 &middot; 29%</span></li>
+            <li><span class="award-name">Othello</span><span class="award-bar"><i style="width:15%"></i></span><span class="award-votes">11 &middot; 15%</span></li>
+            <li><span class="award-name">Ben (Jamaican)</span><span class="award-bar"><i style="width:13%"></i></span><span class="award-votes">10 &middot; 13%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>25. Best Big Mic?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Jazzy</span><span class="award-bar"><i style="width:47%"></i></span><span class="award-votes">36 &middot; 47%</span></li>
+            <li><span class="award-name">Adamz</span><span class="award-bar"><i style="width:39%"></i></span><span class="award-votes">30 &middot; 39%</span></li>
+            <li><span class="award-name">Pepe</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">Concrete</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>26. Best topic?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Lindsey Clancey</span><span class="award-bar"><i style="width:34%"></i></span><span class="award-votes">26 &middot; 34%</span></li>
+            <li><span class="award-name">Black Inventions</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">Race and reparations</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">Carmelo Anthony</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">Israel/Palestine</span><span class="award-bar"><i style="width:8%"></i></span><span class="award-votes">6 &middot; 8%</span></li>
+            <li><span class="award-name">Epstein Files</span><span class="award-bar"><i style="width:7%"></i></span><span class="award-votes">5 &middot; 7%</span></li>
+            <li><span class="award-name">Cornell 7</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">IQ</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">Iran</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+            <li><span class="award-name">Midterms</span><span class="award-bar"><i style="width:5%"></i></span><span class="award-votes">4 &middot; 5%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>27. Worst topic?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Race and reparations</span><span class="award-bar"><i style="width:37%"></i></span><span class="award-votes">28 &middot; 37%</span></li>
+            <li><span class="award-name">IQ</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">13 &middot; 17%</span></li>
+            <li><span class="award-name">Lindsey Clancey</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">Israel/Palestine</span><span class="award-bar"><i style="width:9%"></i></span><span class="award-votes">7 &middot; 9%</span></li>
+            <li><span class="award-name">Black Inventions</span><span class="award-bar"><i style="width:7%"></i></span><span class="award-votes">5 &middot; 7%</span></li>
+            <li><span class="award-name">Iran</span><span class="award-bar"><i style="width:7%"></i></span><span class="award-votes">5 &middot; 7%</span></li>
+            <li><span class="award-name">Midterms</span><span class="award-bar"><i style="width:4%"></i></span><span class="award-votes">3 &middot; 4%</span></li>
+            <li><span class="award-name">Cornell 7</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">Epstein Files</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">Nolan Wells</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">Carmello Anthony</span><span class="award-bar"><i style="width:1%"></i></span><span class="award-votes">1 &middot; 1%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>28. Most likely to win Mayor of Chicago?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Serendipity</span><span class="award-bar"><i style="width:27%"></i></span><span class="award-votes">21 &middot; 27%</span></li>
+            <li><span class="award-name">Timothy</span><span class="award-bar"><i style="width:22%"></i></span><span class="award-votes">17 &middot; 22%</span></li>
+            <li><span class="award-name">Beaver</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">14 &middot; 18%</span></li>
+            <li><span class="award-name">BeeMa</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">14 &middot; 18%</span></li>
+            <li><span class="award-name">Matt</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">11 &middot; 14%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>29. Biggest coon?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">KingKoon</span><span class="award-bar"><i style="width:32%"></i></span><span class="award-votes">24 &middot; 32%</span></li>
+            <li><span class="award-name">Mr. Edward</span><span class="award-bar"><i style="width:30%"></i></span><span class="award-votes">23 &middot; 30%</span></li>
+            <li><span class="award-name">Anthony</span><span class="award-bar"><i style="width:20%"></i></span><span class="award-votes">15 &middot; 20%</span></li>
+            <li><span class="award-name">Sig</span><span class="award-bar"><i style="width:11%"></i></span><span class="award-votes">8 &middot; 11%</span></li>
+            <li><span class="award-name">Adamz</span><span class="award-bar"><i style="width:7%"></i></span><span class="award-votes">5 &middot; 7%</span></li>
+            <li><span class="award-name">DaMovie</span><span class="award-bar"><i style="width:1%"></i></span><span class="award-votes">1 &middot; 1%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>30. "Best" white trash?</h4>
+          <p class="award-total">77 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Stepi</span><span class="award-bar"><i style="width:29%"></i></span><span class="award-votes">22 &middot; 29%</span></li>
+            <li><span class="award-name">C</span><span class="award-bar"><i style="width:23%"></i></span><span class="award-votes">18 &middot; 23%</span></li>
+            <li><span class="award-name">Doc</span><span class="award-bar"><i style="width:23%"></i></span><span class="award-votes">18 &middot; 23%</span></li>
+            <li><span class="award-name">Mountain</span><span class="award-bar"><i style="width:19%"></i></span><span class="award-votes">15 &middot; 19%</span></li>
+            <li><span class="award-name">Judy</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+            <li><span class="award-name">Matt Liberty</span><span class="award-bar"><i style="width:3%"></i></span><span class="award-votes">2 &middot; 3%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>31. Biggest shock of the year?</h4>
+          <p class="award-total">76 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Stepi is black</span><span class="award-bar"><i style="width:63%"></i></span><span class="award-votes">48 &middot; 63%</span></li>
+            <li><span class="award-name">Himothy's brother is governor</span><span class="award-bar"><i style="width:37%"></i></span><span class="award-votes">28 &middot; 37%</span></li>
+          </ul>
+        </div>
+        <div class="award-cat">
+          <h4>32. Best Trump House Song Remix?</h4>
+          <p class="award-total">71 votes</p>
+          <ul class="award-rows">
+            <li class="win"><span class="award-name">Welcome to the Jungle</span><span class="award-bar"><i style="width:28%"></i></span><span class="award-votes">20 &middot; 28%</span></li>
+            <li><span class="award-name">Crazy</span><span class="award-bar"><i style="width:18%"></i></span><span class="award-votes">13 &middot; 18%</span></li>
+            <li><span class="award-name">Here I Go</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">12 &middot; 17%</span></li>
+            <li><span class="award-name">TKO</span><span class="award-bar"><i style="width:17%"></i></span><span class="award-votes">12 &middot; 17%</span></li>
+            <li><span class="award-name">Cherish</span><span class="award-bar"><i style="width:14%"></i></span><span class="award-votes">10 &middot; 14%</span></li>
+            <li><span class="award-name">Patience</span><span class="award-bar"><i style="width:6%"></i></span><span class="award-votes">4 &middot; 6%</span></li>
+          </ul>
+        </div>
+        </div>
+        <p class="awards-foot">Results transcribed from the &#8216;2027 Awards&#8217; Microsoft Forms poll results. Percentages are as reported by the form and may not add to exactly 100% due to rounding.</p>
+      </div>
+    </div>
+  </section>
+
     <section class="hero">
     <div class="wrap hero-grid">
       <div>
